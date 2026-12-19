@@ -1,17 +1,24 @@
 .ear {
-  --surface: white;
-  --highlight: #e7e1ff;
+  --surface: #fffefa;
+  --highlight: #ece9ff;
   --art: #8c73e1;
-  margin-top: 28px;
+  --warm: #ffe2bb;
+  --complete: #197156;
+  margin-top: 24px;
 }
 [data-theme="night"] .ear {
-  --surface: #212138;
-  --highlight: #35305a;
+  --surface: #202941;
+  --highlight: #2c3159;
   --art: #ab95fc;
+  --warm: #553c48;
+  --complete: #84e4c4;
 }
 .ear a {
   color: inherit;
   text-decoration: none;
+}
+.ear :is(a, button, summary, select) {
+  touch-action: manipulation;
 }
 .earHero,
 .earHeading,
@@ -20,7 +27,9 @@
 .earHero a,
 .earBack,
 .earArt,
-.earArt div {
+.earArt div,
+.earAlert,
+.earEmpty {
   display: flex;
   align-items: center;
 }
@@ -30,31 +39,44 @@
   gap: 14px;
 }
 .earHero {
-  background: var(--highlight);
-  padding: 32px 5%;
-  border-radius: 28px;
+  background:
+    radial-gradient(circle at 78% 110%, var(--warm), transparent 42%),
+    var(--highlight);
+  border: 1px solid var(--line);
+  padding: 28px 5%;
+  border-radius: 26px;
   overflow: hidden;
 }
 .earHero h1 {
-  font-size: clamp(32px, 3.7vw, 47px);
-  margin: 12px 0;
+  font-size: clamp(30px, 3.6vw, 45px);
+  margin: 10px 0;
+  line-height: 1.15;
 }
 .earHero small {
-  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.8px;
   font-size: 12px;
+  font-weight: 700;
+  color: inherit;
 }
 .earHero p {
+  max-width: 40ch;
+  line-height: 1.65;
   margin: 0 0 20px;
 }
 .earHero a {
   display: inline-flex;
-  gap: 12px;
-  background: #2a2445;
+  gap: 10px;
+  background: #44349e;
   color: white;
   font-weight: 700;
-  padding: 14px 19px;
+  padding: 13px 19px;
+  min-height: 44px;
   border-radius: 14px;
   font-size: 14px;
+  line-height: 1.45;
 }
 [data-theme="night"] .earHero a {
   background: #d6caff;
@@ -63,14 +85,19 @@
 .earHero a:hover {
   box-shadow: 0 4px 0 #9982de;
 }
+.earHero a svg,
+.earTopic > svg {
+  flex: none;
+}
 .earArt {
-  width: 44%;
+  width: 42%;
   justify-content: center;
 }
 .earArt svg {
   width: 48%;
-  max-width: 204px;
+  max-width: 196px;
   flex: none;
+  filter: drop-shadow(0 8px 0 #33256212);
 }
 .earArt div {
   gap: 4px;
@@ -86,7 +113,7 @@
   background: var(--art);
 }
 .earHeading {
-  margin: 32px 0 18px;
+  margin: 28px 0 16px;
   flex-wrap: wrap;
 }
 .earHeading h1,
@@ -94,35 +121,47 @@
   margin: 0;
 }
 .earHeading h1 {
-  font-size: 34px;
+  font-size: clamp(26px, 3vw, 34px);
 }
 .earHeading span,
 .earTopic span,
-.earInfo {
+.earInfo,
+.earFilterMeta,
+.earNote {
   font-size: 13px;
-  opacity: 0.8;
+  opacity: 0.82;
+}
+.earFilterMeta,
+.earNote {
+  margin: 0 0 14px;
+  line-height: 1.6;
 }
 .earGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
+  gap: 14px;
 }
 .earTopic {
   background: var(--surface);
-  padding: 20px 16px;
+  padding: 18px 16px;
   border-radius: 20px;
   gap: 14px;
   border: 1px solid var(--line);
-  transition: transform 0.15s;
+  box-shadow: 0 4px 0 #35285908;
+  line-height: 1.5;
+  transition: transform 0.15s, border-color 0.15s;
 }
 .earTopic:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--art);
 }
 .earTopic i {
-  width: 64px;
-  height: 68px;
-  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
   background: #e1dcff;
   color: #5748ae;
 }
@@ -140,197 +179,18 @@
 }
 .earTopic div {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .earTopic span {
   display: block;
-  margin: 5px 0;
+  margin: 4px 0;
 }
 .earTopic small {
+  display: block;
   color: var(--purple);
   font-size: 12px;
-  justify-content: start;
-  margin-top: 8px;
-}
-.earInfo {
-  line-height: 1.7;
-  margin-top: 24px;
-}
-.ear a.earBack {
-  color: var(--purple);
-  font-weight: 600;
-  gap: 6px;
-  font-size: 14px;
-  display: inline-flex;
-}
-.earHeading form {
-  gap: 9px;
-  font-size: 14px;
-  flex-wrap: wrap;
-}
-.earHeading label,
-.earHeading select {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  padding: 12px;
-  border-radius: 12px;
-  font: inherit;
-  color: inherit;
-}
-.earHeading input {
-  padding: 0;
-  margin: 0;
-  border: 0;
-  background: transparent;
-}
-.earHeading .primary {
-  padding: 13px 18px;
-}
-.earGroup {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  padding: 18px;
-  border-radius: 18px;
-  margin-bottom: 14px;
-}
-.earGroup summary {
-  cursor: pointer;
-  font-weight: 700;
-}
-.earGroup .earGrid {
-  margin-top: 18px;
-}
-.earGroup i {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-}
-@media (min-width: 1021px) {
-  .bar nav {
-    gap: 2px;
-  }
-  .bar nav button {
-    padding-inline: 10px;
-  }
-}
-@media (min-width: 1021px) and (max-width: 1190px) {
-  .bar nav button {
-    padding-inline: 6px;
-    gap: 4px;
-  }
-  .bar .logo {
-    font-size: 19px;
-  }
-  .bar nav {
-    font-size: 12px;
-  }
-}
-@media (max-width: 1020px) {
-  .earGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .bar nav button {
-    padding-inline: 9px;
-  }
-}
-@media (max-width: 740px) {
-  .bar nav {
-    gap: 0;
-  }
-  .bar nav button {
-    padding: 9px 2px;
-    font-size: clamp(9px, 2.6vw, 11px);
-  }
-  .ear {
-    margin-top: 20px;
-  }
-  .earHero {
-    flex-direction: column;
-    padding: 20px;
-    text-align: center;
-  }
-  .earHero p {
-    font-size: 13px;
-  }
-  .earHero small {
-    letter-spacing: 0;
-    font-size: 11px;
-  }
-  .earArt {
-    width: min(100%, 285px);
-  }
-  .earGrid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .earHeading h1 {
-    font-size: 26px;
-  }
-  .earHeading {
-    margin-top: 24px;
-  }
-  .earTopic {
-    padding: 14px;
-  }
-  .earTopic i {
-    width: 54px;
-    height: 54px;
-  }
-  .earGroup {
-    padding: 12px;
-  }
-  .earHeading h2 {
-    font-size: 19px;
-  }
-  .earHeading span {
-    font-size: 12px;
-  }
-  .earHeading select {
-    flex: 1;
-  }
-}
-.ear {
-  --surface: #fffefa;
-  --highlight: #ece9ff;
-  --warm: #ffe2bb;
-  --complete: #197156;
-}
-[data-theme="night"] .ear {
-  --surface: #202941;
-  --highlight: #2c3159;
-  --warm: #553c48;
-  --complete: #84e4c4;
-}
-.earHero {
-  background:
-    radial-gradient(circle at 78% 110%, var(--warm), transparent 42%),
-    var(--highlight);
-  border: 1px solid var(--line);
-}
-.earHero small {
-  color: inherit;
-}
-.earHero p {
-  max-width: 40ch;
-  line-height: 1.65;
-}
-.earHero a {
-  background: #44349e;
-  line-height: 1.55;
-}
-.earHero a svg,
-.earTopic > svg {
-  flex: none;
-}
-.earArt svg {
-  filter: drop-shadow(0 8px 0 #33256212);
-}
-.earTopic {
-  box-shadow: 0 4px 0 #35285908;
-  line-height: 1.5;
-}
-.earTopic div {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  margin-top: 6px;
 }
 .earTopic > svg {
   color: var(--purple);
@@ -342,44 +202,175 @@
   font-weight: 600;
   font-size: 13px;
 }
-.earGroup[open] summary {
+.earInfo {
+  line-height: 1.7;
+  margin-top: 24px;
+}
+.ear a.earBack {
   color: var(--purple);
+  font-weight: 600;
+  gap: 6px;
+  font-size: 14px;
+  display: inline-flex;
+  min-height: 44px;
+  padding-inline: 2px 8px;
 }
-.ear :is(a, summary, button, select):focus-visible,
-.earHeading label:focus-within {
-  outline: 3px solid var(--purple);
-  outline-offset: 3px;
+.earHeading form {
+  gap: 8px;
+  font-size: 14px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
-.earHeading form,
-.earHeading label {
+.earHeading label,
+.earHeading select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  min-height: 44px;
+  border-radius: 12px;
+  font: inherit;
+  color: inherit;
   min-width: 0;
   max-width: 100%;
 }
 .earHeading input {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
   color: inherit;
 }
-@media (max-width: 740px) {
-  .earHeading form,
-  .earHeading label {
-    width: 100%;
+.earHeading input:focus {
+  outline: none;
+}
+.earClear {
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  gap: 5px;
+}
+.earGroup {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 16px 18px;
+  border-radius: 18px;
+  margin-bottom: 14px;
+}
+.earGroup summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.earGroup[open] summary {
+  color: var(--purple);
+}
+.earGroup .earGrid {
+  margin-top: 14px;
+}
+.earGroup .earTopic i {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+.earAlert,
+.earEmpty {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.earAlert {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.earNotFound h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 8px 0;
+}
+.ear :is(a, summary, button, select):focus-visible,
+.earHeading label:focus-within {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+@media (max-width: 1020px) {
+  .earGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .earHero small {
-    justify-content: center;
+}
+@media (max-width: 740px) {
+  .ear {
+    margin-top: 16px;
   }
   .earHero {
+    flex-direction: column;
+    padding: 20px 18px;
+    text-align: center;
     background:
       radial-gradient(ellipse at bottom, var(--warm), transparent 60%),
       var(--highlight);
   }
+  .earHero small {
+    justify-content: center;
+    letter-spacing: 0;
+    font-size: 11px;
+  }
+  .earHero p {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .earHero a {
+    width: 100%;
+    justify-content: center;
+  }
   .earArt {
-    width: min(80%, 235px);
+    width: min(72%, 195px);
+  }
+  .earHeading {
+    margin-top: 20px;
+  }
+  .earHeading h2 {
+    font-size: 19px;
+  }
+  .earHeading span {
+    font-size: 12px;
+  }
+  .earHeading form,
+  .earHeading label {
+    width: 100%;
+  }
+  .earHeading input,
+  .earHeading select {
+    font-size: 16px;
+  }
+  .earHeading select {
+    flex: 1;
+  }
+  .earGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
   .earTopic {
-    gap: 11px;
+    padding: 14px;
+    gap: 12px;
+  }
+  .earTopic i {
+    width: 50px;
+    height: 50px;
+  }
+  .earGroup {
+    padding: 12px;
   }
   .earGroup .earTopic i {
-    width: 37px;
-    height: 37px;
+    width: 38px;
+    height: 38px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

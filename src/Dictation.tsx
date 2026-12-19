@@ -1,5 +1,5 @@
-import { site,appPath,apiFetch } from "./site";
-import { useEffect, useState } from "react";
+import { site, appPath, apiFetch } from "./site";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import {
   BookHeart,
   MessagesSquare,
@@ -14,14 +14,17 @@ import {
   AudioLines,
   Hash,
   SpellCheck,
+  ChevronLeft,
   ChevronRight,
   Search,
   Headphones,
   Play,
   ArrowRight,
+  X,
 } from "lucide-react";
 import { Listening } from "./Listening";
 import { lessonUrl, topics, type ListenLesson } from "./listenTypes";
+
 const icons = [
   BookHeart,
   MessagesSquare,
@@ -37,43 +40,75 @@ const icons = [
   Hash,
   SpellCheck,
 ];
-function progress(l: ListenLesson) {
+
+type LessonProgress = { done: number; resume: boolean; updated: number };
+
+function readLessonProgress(l: ListenLesson): LessonProgress {
   try {
-    const data = JSON.parse(
-      window.localStorage.getItem("hocmay.listen." + l.id) ?? "null",
-    );
-    const done = Object.values<{ status?: string }>(data?.items ?? {}).filter(
-      (item) => item.status === "correct",
-    ).length;
+    const raw = window.localStorage.getItem("hocmay.listen." + l.id);
+    if (!raw) return { done: 0, resume: false, updated: 0 };
+    const data = JSON.parse(raw);
+    const items = data?.items;
+    if (!items || typeof items !== "object")
+      return { done: 0, resume: false, updated: Number(data?.updated) || 0 };
+    const entries = Object.values<{ status?: string }>(items);
+    const done = entries.filter((item) => item?.status === "correct").length;
     return {
       done,
-      resume: data && done < l.count && Object.keys(data.items).length > 0,
+      resume: done < l.count && entries.length > 0,
       updated: Number(data?.updated) || 0,
     };
   } catch {
     return { done: 0, resume: false, updated: 0 };
   }
 }
-function cover(lessons: ListenLesson[]) {
-  const active = lessons
-    .filter((l) => progress(l).resume)
-    .sort((a, b) => progress(b).updated - progress(a).updated)[0];
-  const next =
-    active ?? lessons.find((l) => progress(l).done < l.count) ?? lessons[0];
+
+function readProgressMap(lessons: ListenLesson[]) {
+  const map = new Map<number, LessonProgress>();
+  for (const l of lessons) map.set(l.id, readLessonProgress(l));
+  return map;
+}
+
+function Cover({
+  lessons,
+  progressMap,
+}: {
+  lessons: ListenLesson[];
+  progressMap: Map<number, LessonProgress>;
+}) {
+  const { active, next } = useMemo(() => {
+    let bestActive: ListenLesson | undefined;
+    let bestUpdated = -1;
+    let firstIncomplete: ListenLesson | undefined;
+    for (const l of lessons) {
+      const p = progressMap.get(l.id);
+      if (p?.resume && p.updated >= bestUpdated) {
+        bestActive = l;
+        bestUpdated = p.updated;
+      }
+      if (!firstIncomplete && (p?.done ?? 0) < l.count) firstIncomplete = l;
+    }
+    return {
+      active: bestActive,
+      next: bestActive ?? firstIncomplete ?? lessons[0],
+    };
+  }, [lessons, progressMap]);
+
   return (
     <div className="earHero">
       <div>
         <small>
-          <Headphones size={17} /> DICTATION · NGHE CHÉP CHÍNH TẢ
+          <Headphones size={16} aria-hidden="true" /> DICTATION · NGHE CHÉP
+          CHÍNH TẢ
         </small>
         <h1>Nghe cùng Mây</h1>
         <p>Nghe từng câu, gõ lại và cùng Mây sửa những từ chưa đúng.</p>
         <a href={site(lessonUrl(next))}>
           {active ? "Tiếp tục" : "Nghe thử"} · {next.title}
-          <ArrowRight size={18} />
+          <ArrowRight size={18} aria-hidden="true" />
         </a>
       </div>
-      <div aria-hidden className="earArt">
+      <div aria-hidden="true" className="earArt">
         {[1, 2].map((n) => (
           <div key={n}>
             {[14, 28, 48, 26, 66, 38, 85, 48, 31, 50, 20, 12].map((h, i) => (
@@ -94,7 +129,13 @@ function cover(lessons: ListenLesson[]) {
             stroke="#b79dff"
             strokeWidth="10"
           />
-          <image href={site("/may.svg")} x="13" y="35" width="164" height="142" />
+          <image
+            href={site("/may.svg")}
+            x="13"
+            y="35"
+            width="164"
+            height="142"
+          />
           <rect
             x="9"
             y="83"
@@ -118,28 +159,42 @@ function cover(lessons: ListenLesson[]) {
     </div>
   );
 }
+
 function Catalog({ lessons }: { lessons: ListenLesson[] }) {
+  const progressMap = useMemo(() => readProgressMap(lessons), [lessons]);
+  const { byCategory, totalSentences } = useMemo(() => {
+    const grouped = new Map<string, ListenLesson[]>();
+    let count = 0;
+    for (const l of lessons) {
+      count += l.count;
+      const list = grouped.get(l.category);
+      if (list) list.push(l);
+      else grouped.set(l.category, [l]);
+    }
+    return { byCategory: grouped, totalSentences: count };
+  }, [lessons]);
+
   return (
     <>
-      {cover(lessons)}
+      <Cover lessons={lessons} progressMap={progressMap} />
       <div className="earHeading">
         <h2>Tất cả chủ đề</h2>
         <span>
-          {lessons.length} bài · {lessons.reduce((n, l) => n + l.count, 0)} câu
+          {lessons.length} bài · {totalSentences} câu
         </span>
       </div>
       <div className="earGrid">
         {topics.map(([slug, title, desc], i) => {
-          const group = lessons.filter((l) => l.category === slug);
+          const group = byCategory.get(slug) ?? [];
           const levels = [...new Set(group.map((l) => l.level))].sort();
           const Icon = icons[i];
           const completed = group.filter(
-            (l) => progress(l).done === l.count,
+            (l) => (progressMap.get(l.id)?.done ?? 0) === l.count,
           ).length;
           return (
             <a className="earTopic" key={slug} href={site("/exercises/" + slug)}>
-              <i>
-                <Icon size={32} strokeWidth={1.9} />
+              <i aria-hidden="true">
+                <Icon size={30} strokeWidth={1.9} />
               </i>
               <div>
                 <strong>{title}</strong>
@@ -153,7 +208,7 @@ function Catalog({ lessons }: { lessons: ListenLesson[] }) {
                   </span>
                 )}
               </div>
-              <ChevronRight size={17} />
+              <ChevronRight size={17} aria-hidden="true" />
             </a>
           );
         })}
@@ -165,76 +220,115 @@ function Catalog({ lessons }: { lessons: ListenLesson[] }) {
     </>
   );
 }
+
 function Category({ lessons }: { lessons: ListenLesson[] }) {
-  const [q, type] = useState(""),
-    [level, choose] = useState("");
-  const [filter, apply] = useState({ q: "", level: "" });
-  const shown = lessons.filter(
-    (l) =>
-      (!filter.level || l.level === filter.level) &&
-      l.title.toLowerCase().includes(filter.q),
+  const [q, type] = useState("");
+  const [level, choose] = useState("");
+  const deferredQ = useDeferredValue(q);
+  const query = deferredQ.toLowerCase().trim();
+  const isFiltered = Boolean(query || level);
+
+  const progressMap = useMemo(() => readProgressMap(lessons), [lessons]);
+  const levels = useMemo(
+    () => [...new Set(lessons.map((l) => l.level))].sort(),
+    [lessons],
   );
-  const sections = Array.from(new Set(shown.map((l) => l.section)));
+  const { shown, groupedSections } = useMemo(() => {
+    const filtered = lessons.filter(
+      (l) =>
+        (!level || l.level === level) &&
+        (!query || l.title.toLowerCase().includes(query)),
+    );
+    const bySection = new Map<string, ListenLesson[]>();
+    for (const l of filtered) {
+      const list = bySection.get(l.section);
+      if (list) list.push(l);
+      else bySection.set(l.section, [l]);
+    }
+    return {
+      shown: filtered,
+      groupedSections: Array.from(bySection.entries()),
+    };
+  }, [lessons, level, query]);
+
+  const clearFilters = () => {
+    type("");
+    choose("");
+  };
+
   return (
     <>
       <a className="earBack" href={site("/exercises")}>
-        Tất cả chủ đề <ChevronRight size={16} />
+        <ChevronLeft size={16} aria-hidden="true" /> Tất cả chủ đề
       </a>
       <div className="earHeading">
         <h1>{lessons[0].categoryTitle}</h1>
-        <form
-          onSubmit={(ev) => {
-            ev.preventDefault();
-            apply({ q: q.toLowerCase().trim(), level });
-          }}
-        >
+        <form onSubmit={(ev) => ev.preventDefault()} role="search">
           <label>
-            <Search size={16} />
+            <Search size={16} aria-hidden="true" />
             <input
               type="search"
               value={q}
               onChange={(ev) => type(ev.target.value)}
               placeholder="Tìm bài nghe…"
               aria-label="Tìm bài nghe"
+              enterKeyHint="search"
             />
           </label>
-          <select
-            aria-label="Trình độ"
-            value={level}
-            onChange={(ev) => choose(ev.target.value)}
-          >
-            <option value="">Tất cả trình độ</option>
-            {[...new Set(lessons.map((l) => l.level))].sort().map((l) => (
-              <option key={l}>{l}</option>
-            ))}
-          </select>
-          <button className="primary">Lọc bài</button>
+          {levels.length > 1 && (
+            <select
+              aria-label="Trình độ"
+              value={level}
+              onChange={(ev) => choose(ev.target.value)}
+            >
+              <option value="">Tất cả trình độ</option>
+              {levels.map((l) => (
+                <option key={l} value={l}>
+                  {l}
+                </option>
+              ))}
+            </select>
+          )}
+          {isFiltered && (
+            <button
+              type="button"
+              className="earClear"
+              onClick={clearFilters}
+              aria-label="Xóa bộ lọc"
+            >
+              <X size={15} aria-hidden="true" /> Xóa lọc
+            </button>
+          )}
         </form>
       </div>
+      {isFiltered && (
+        <p className="earFilterMeta" role="status" aria-live="polite">
+          Hiện {shown.length} / {lessons.length} bài
+        </p>
+      )}
       {lessons[0].category === "numbers" && (
-        <p>
+        <p className="earNote">
           Với số điện thoại, gõ dãy chữ số liền nhau. Với câu đầy đủ, viết số
           bằng chữ tiếng Anh.
         </p>
       )}
       {lessons[0].category === "spelling-names" && (
-        <p>
+        <p className="earNote">
           Ghép các chữ cái bạn nghe được thành một tên, không thêm khoảng trắng.
         </p>
       )}
-      {sections.map((section) => {
-        const items = shown.filter((l) => l.section === section);
+      {groupedSections.map(([section, items]) => {
         const completed = items.filter(
-          (l) => progress(l).done === l.count,
+          (l) => (progressMap.get(l.id)?.done ?? 0) === l.count,
         ).length;
         return (
           <details
             className="earGroup"
-            key={section + filter.q + filter.level}
-            open={!!(filter.q || filter.level)}
+            key={section + (isFiltered ? ":f" : "")}
+            open={isFiltered || groupedSections.length <= 2}
           >
             <summary>
-              {section} · {items.length} bài{" "}
+              {section} · {items.length} bài
               {completed > 0 && (
                 <span className="earDone">
                   {" "}
@@ -244,11 +338,11 @@ function Category({ lessons }: { lessons: ListenLesson[] }) {
             </summary>
             <div className="earGrid">
               {items.map((l) => {
-                const { done } = progress(l);
+                const done = progressMap.get(l.id)?.done ?? 0;
                 return (
                   <a className="earTopic" key={l.id} href={site(lessonUrl(l))}>
-                    <i>
-                      <Play size={22} fill="currentColor" />
+                    <i aria-hidden="true">
+                      <Play size={20} fill="currentColor" />
                     </i>
                     <div>
                       <strong>
@@ -258,7 +352,7 @@ function Category({ lessons }: { lessons: ListenLesson[] }) {
                         {l.count} câu · {l.level}
                       </small>
                       {done > 0 && (
-                        <span>
+                        <span className={done === l.count ? "earDone" : undefined}>
                           {done === l.count ? "Hoàn thành" : done + " câu đúng"}
                         </span>
                       )}
@@ -271,15 +365,9 @@ function Category({ lessons }: { lessons: ListenLesson[] }) {
         );
       })}
       {!shown.length && (
-        <p>
+        <p className="earEmpty" role="status">
           Không có bài phù hợp.{" "}
-          <button
-            onClick={() => {
-              apply({ q: "", level: "" });
-              type("");
-              choose("");
-            }}
-          >
+          <button type="button" className="earClear" onClick={clearFilters}>
             Xóa bộ lọc
           </button>
         </p>
@@ -287,41 +375,63 @@ function Category({ lessons }: { lessons: ListenLesson[] }) {
     </>
   );
 }
+
 export function Dictation({ onCorrect }: { onCorrect: () => void }) {
   const [lessons, set] = useState<ListenLesson[]>();
   const [failed, error] = useState(false);
+  const [attempt, retry] = useState(0);
+
   useEffect(() => {
     const controller = new AbortController();
+    error(false);
     apiFetch("/api/dictation/catalog", { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((data) => {
         if (!Array.isArray(data) || !data.length) throw Error();
-        set(data);
+        if (!controller.signal.aborted) set(data);
       })
       .catch(() => {
         if (!controller.signal.aborted) error(true);
       });
     return () => controller.abort();
-  }, []);
+  }, [attempt]);
+
   if (failed)
     return (
-      <p>
-        Không tải được kho bài nghe.{" "}
-        <button onClick={() => window.location.reload()}>Thử lại</button>
-      </p>
+      <section className="ear">
+        <p className="earAlert" role="alert">
+          Không tải được kho bài nghe.{" "}
+          <button
+            type="button"
+            className="primary"
+            onClick={() => retry((n) => n + 1)}
+          >
+            Thử lại
+          </button>
+        </p>
+      </section>
     );
-  if (!lessons) return <p role="status">Đang mở kho bài nghe…</p>;
+  if (!lessons)
+    return (
+      <section className="ear">
+        <p role="status">Đang mở kho bài nghe…</p>
+      </section>
+    );
+
   const path = appPath().replace(/\/$/, "");
-  const group = lessons.filter((l) => "/exercises/" + l.category === path);
-  const lesson = lessons.find((l) => lessonUrl(l) === path);
-  if (lesson)
+  const lessonIndex = lessons.findIndex((l) => lessonUrl(l) === path);
+  if (lessonIndex >= 0) {
+    const lesson = lessons[lessonIndex];
     return (
       <Listening
+        key={lesson.id}
         lesson={lesson}
-        next={lessons[lessons.indexOf(lesson) + 1]}
+        next={lessons[lessonIndex + 1]}
         onCorrect={onCorrect}
       />
     );
+  }
+  const group = lessons.filter((l) => "/exercises/" + l.category === path);
   return (
     <section className="ear">
       {path === "/exercises" ? (
@@ -329,10 +439,12 @@ export function Dictation({ onCorrect }: { onCorrect: () => void }) {
       ) : group.length ? (
         <Category lessons={group} />
       ) : (
-        <>
-          <h2>Không tìm thấy bài nghe</h2>
-          <a href={site("/exercises")}>Về kho bài nghe</a>
-        </>
+        <div className="earNotFound">
+          <h1>Không tìm thấy bài nghe</h1>
+          <a className="earBack" href={site("/exercises")}>
+            <ChevronLeft size={16} aria-hidden="true" /> Về kho bài nghe
+          </a>
+        </div>
       )}
     </section>
   );
