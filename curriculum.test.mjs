@@ -25,7 +25,10 @@ const fixture = {
 };
 test("only checked lessons enter the index", () => {
   const draft = { ...fixture.lessons[0], id: "d", status: "draft" };
-  assert.deepEqual(validate({ ...fixture, lessons: [draft] }, "math", true).lessons, [draft]);
+  assert.deepEqual(
+    validate({ ...fixture, lessons: [draft] }, "math", true).lessons,
+    [draft],
+  );
   assert.deepEqual(
     validate({ ...fixture, lessons: [draft, ...fixture.lessons] }, "math")
       .lessons,
@@ -74,7 +77,13 @@ test("motifs cover every subject and ignore missing or prototype keys", () => {
     assert.equal(typeof motifs[key], "function");
     assert.equal(getMotif(key), motifs[key]);
   }
-  for (const missing of ["", "chemistry", "toString", "constructor", "__proto__"]) {
+  for (const missing of [
+    "",
+    "chemistry",
+    "toString",
+    "constructor",
+    "__proto__",
+  ]) {
     assert.equal(getMotif(missing), null);
   }
 });
@@ -104,7 +113,9 @@ test("retry and restore separate book progress", async () => {
   const root = await mount();
   assert.ok(document.querySelector(".book-motif svg"));
   assert.equal(
-    document.querySelector(".bookLesson.is-current summary")?.getAttribute("aria-current"),
+    document
+      .querySelector(".bookLesson.is-current summary")
+      ?.getAttribute("aria-current"),
     "step",
   );
   const click = async (i) =>
@@ -151,7 +162,9 @@ test("BookStudy and SubjectPath handle missing motif keys and advance current le
     ),
   );
   assert.equal(document.querySelector(".book-motif"), null);
-  const currentSummary = document.querySelector(".bookLesson.is-current summary");
+  const currentSummary = document.querySelector(
+    ".bookLesson.is-current summary",
+  );
   assert.ok(currentSummary);
   assert.match(currentSummary.textContent, /L2/);
   assert.match(currentSummary.textContent, /Bài hiện tại/);
@@ -210,6 +223,97 @@ test("BookStudy and SubjectPath handle missing motif keys and advance current le
     );
     assert.equal(document.querySelector(".subject-motif"), null);
   }
+  await act(async () => root.unmount());
+  window.close();
+});
+
+import { orderedLessons } from "./src/bookPath.ts";
+import { dialogue } from "./src/dialogue.ts";
+
+test("all book lessons reachable and numbered lessons precede extra practice", () => {
+  for (const [subject, first, intros] of [
+    ["math", "math-sgk-extra-bai-01", 54],
+    ["physics", "physics-sgk-b1", 61],
+    ["english", "english-sgk1-extra-u01-getting-started", 10],
+  ]) {
+    const c = validate(
+      JSON.parse(readFileSync("src/curriculum/" + subject + ".json", "utf8")),
+      subject,
+      true,
+    );
+    const path = c.books.flatMap((b) =>
+      c.units
+        .filter((u) => u.bookId === b.id)
+        .flatMap((u) => orderedLessons(c, u.id)),
+    );
+    assert.equal(path[0].id, first);
+    assert.equal(new Set(path.map((l) => l.id)).size, c.lessons.length);
+    assert.equal(path.filter((l) => dialogue(l.id)).length, intros);
+  }
+});
+
+test("guided study saves mistakes, resumes, completes once and moves to the next chapter", async () => {
+  const { window } = new JSDOM("<main></main>");
+  Object.assign(globalThis, {
+    window,
+    document: window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  });
+  const course = structuredClone(fixture);
+  course.units.push({ ...course.units[0], id: "u2" });
+  course.lessons.push({
+    ...course.lessons[0],
+    unitId: "u2",
+    id: "l2",
+    title: "Next",
+  });
+  course.lessons[0].questions.push({
+    ...course.lessons[0].questions[0],
+    prompt: "Q2",
+    answer: 1,
+  });
+  let data = { done: ["old"] };
+  let root = createRoot(document.querySelector("main"));
+  const render = () =>
+    root.render(
+      createElement(BookStudy, {
+        course,
+        subject: "math",
+        data,
+        update: (d) => {
+          data = d;
+          render();
+        },
+      }),
+    );
+  const click = async (selector, i = 0) =>
+    act(async () =>
+      document.querySelectorAll(".teacher " + selector)[i].click(),
+    );
+  const next = () => click(".teacherNext");
+  await act(async () => render());
+  await next();
+  await next();
+  await next();
+  await click("fieldset button", 1);
+  assert.match(document.querySelector(".teacher").textContent, /Chưa đúng/);
+  assert.equal(data.bookDone, undefined);
+  await click("fieldset button");
+  await next();
+  await act(async () => root.unmount());
+  root = createRoot(document.querySelector("main"));
+  await act(async () => render());
+  assert.equal(document.querySelector(".teacher legend").textContent, "Q2");
+  await click("fieldset button", 1);
+  assert.deepEqual(data.bookDone, ["10/math/l"]);
+  await next();
+  assert.match(
+    document.querySelector(".teacher").textContent,
+    /1 câu đúng ngay lần đầu/,
+  );
+  await next();
+  assert.equal(document.querySelector(".teacher h3").textContent, "Next");
+  assert.deepEqual(data.done, ["old"]);
   await act(async () => root.unmount());
   window.close();
 });

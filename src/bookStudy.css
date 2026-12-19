@@ -190,3 +190,109 @@
     transition: none;
   }
 }
+.bookStudy .teacher {
+  margin: 18px 0;
+  padding: clamp(14px, 3vw, 28px);
+  color: inherit;
+  background: color-mix(in srgb, white 87%, var(--accent));
+  border: 1px solid #8783ab44;
+  border-radius: 18px;
+  scroll-margin-top: 92px;
+}
+[data-theme="night"] .bookStudy .teacher {
+  background: #1d2037;
+}
+.teacherMeta,
+.teacherActions,
+.bookStudy .teacherNext {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.teacherMeta {
+  flex-wrap: wrap;
+  font-size: 0.85em;
+  font-weight: 650;
+  color: var(--accent);
+}
+.teacher svg {
+  flex-shrink: 0;
+}
+.teacher h3 {
+  margin: 8px 0 18px;
+  line-height: 1.45;
+}
+.teacherSteps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  gap: 5px;
+  text-align: center;
+  font-size: clamp(11px, 1.4vw, 14px);
+}
+.teacherSteps li {
+  padding-top: 7px;
+  border-top: 4px solid #8783ab55;
+}
+.teacherSteps .passed {
+  color: var(--success);
+  border-color: currentColor;
+}
+.teacherSteps [aria-current] {
+  color: var(--accent);
+  border-color: currentColor;
+  font-weight: 800;
+}
+.teacherBody {
+  max-width: 72ch;
+  margin: auto;
+  line-height: 1.8;
+}
+.teacherBody p {
+  margin: 10px 0 16px;
+}
+.teacherBody blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--accent);
+  background: #8783ab14;
+}
+.teacherActions {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.bookStudy .teacherNext {
+  background: #5844c5;
+  color: white;
+  margin: 12px 0;
+  border: none;
+  font-weight: 650;
+}
+.bookStudy .teacherNext:hover {
+  background: #4331ac;
+  color: white;
+}
+.bookStudy .teacherActions .teacherNext {
+  margin-left: auto;
+}
+.teacherBody fieldset button:disabled[aria-pressed="true"] {
+  color: var(--success);
+  opacity: 1;
+}
+.teacherBody [role="status"] {
+  margin-bottom: 10px;
+}
+@media (max-width: 480px) {
+  .teacherSteps {
+    gap: 3px;
+    line-height: 1.35;
+  }
+  .bookStudy .teacher {
+    padding: 12px;
+  }
+  .teacherSteps li {
+    text-wrap: balance;
+  }
+}

@@ -2,6 +2,8 @@ import { useState } from "react";
 import type { Data } from "./App";
 import { validate, type BookLesson, type Curriculum } from "./curriculum";
 import { getMotif } from "./motifs";
+import { GuidedLesson } from "./GuidedLesson";
+import { orderedLessons } from "./bookPath";
 
 const courses = new Map<string, Curriculum>();
 for (const [path, value] of Object.entries(
@@ -81,7 +83,13 @@ export function BookStudy({
   data: Data;
   update: (data: Data) => void;
 }) {
-  const [selected, setSelected] = useState(0);
+  const [selected, setSelected] = useState(() =>
+    Math.max(
+      0,
+      c?.books.findIndex((b) => b.id === data.lastBook?.[subject]) ?? 0,
+    ),
+  );
+  const [chosen, choose] = useState<string>();
   if (!c?.books.length) return null;
   const book = c.books[selected];
   const done = Array.isArray(data.bookDone) ? data.bookDone : [];
@@ -89,41 +97,65 @@ export function BookStudy({
   const finished = (l: BookLesson) => done.includes(key(l));
   const Motif = getMotif(subject);
   const bookUnits = c.units.filter((u) => u.bookId === book.id);
-  const currentLessonId = bookUnits
-    .flatMap((u) => c.lessons.filter((l) => l.unitId === u.id))
-    .find((l) => !finished(l))?.id;
+  const remaining = bookUnits
+    .flatMap((u) => orderedLessons(c, u.id))
+    .filter((l) => !finished(l));
+  const currentLessonId =
+    remaining.find((l) => l.id === (chosen ?? data.lastLesson?.[book.id]))
+      ?.id ?? remaining[0]?.id;
   return (
-    <details className="bookStudy" open={typeof window !== "undefined" && window.location.hash === "#subjects/" + subject + "/books"}>
+    <details className="bookStudy" open>
       <summary>
         {Motif && (
           <span className="book-motif">
             <Motif size={22} />
           </span>
         )}
-        Học theo sách · {subject === "english" ? "Global Success" : "Kết nối tri thức"}{" "}
+        Lộ trình học theo sách ·{" "}
+        {subject === "english" ? "Global Success" : "Kết nối tri thức"}{" "}
         <small>
           {c.lessons.filter(finished).length}/{c.lessons.length} bài hoàn thành
         </small>
       </summary>
       {c.lessons.some((l) => l.status === "draft") && (
-        <p>Các bài có nhãn “Học thử” đang được rà soát. Nếu gặp đáp án chưa hợp lý, bạn hãy đối chiếu với sách.</p>
+        <p>
+          Các bài có nhãn “Học thử” đang được rà soát. Nếu gặp đáp án chưa hợp
+          lý, bạn hãy đối chiếu với sách.
+        </p>
       )}
       <div className="bookTabs">
         {c.books.map((b, i) => (
           <button
             key={b.id}
             aria-pressed={selected === i}
-            onClick={() => setSelected(i)}
+            onClick={() => {
+              setSelected(i);
+              choose(undefined);
+              update({
+                ...data,
+                lastBook: { ...data.lastBook, [subject]: b.id },
+              });
+            }}
           >
             {b.title}
           </button>
         ))}
       </div>
+      <GuidedLesson
+        key={book.id}
+        course={c}
+        bookId={book.id}
+        data={data}
+        update={update}
+        chosen={chosen}
+        onChoose={choose}
+      />
+      <strong>Mục lục · Chọn bài khác</strong>
       <a href={book.url} target="_blank" rel="noreferrer">
         Nguồn · {book.title} ↗
       </a>
       {bookUnits.map((u) => {
-        const lessons = c.lessons.filter((l) => l.unitId === u.id);
+        const lessons = orderedLessons(c, u.id);
         return (
           <details key={book.id + "/" + u.id} className="bookChapter">
             <summary>
@@ -160,25 +192,50 @@ export function BookStudy({
                       <small className="bookCurrent">Bài hiện tại</small>
                     )}
                   </summary>
-                  <p>{l.summary}</p>
-                  <p>
-                    <strong>Ví dụ</strong> · {l.example}
-                  </p>
-                  {l.sources.map((s, i) => {
-                    const b = c.books.find((b) => b.id === s.bookId)!;
-                    return (
-                      <a key={i} href={b.url} target="_blank" rel="noreferrer">
-                        {b.title} · {s.locator} ↗
-                      </a>
-                    );
-                  })}
-                  <Quiz
-                    lesson={l}
-                    complete={() => {
-                      if (!finished(l))
-                        update({ ...data, bookDone: [...done, key(l)] });
+                  <button
+                    className="teacherNext"
+                    onClick={(e) => {
+                      choose(l.id);
+                      update({
+                        ...data,
+                        lastLesson: { ...data.lastLesson, [book.id]: l.id },
+                      });
+                      const panel = e.currentTarget
+                        .closest(".bookStudy")
+                        ?.querySelector<HTMLElement>(".teacher");
+                      panel?.focus();
+                      panel?.scrollIntoView?.({ block: "start" });
                     }}
-                  />
+                  >
+                    Học từng bước
+                  </button>
+                  <details>
+                    <summary>Đọc nhanh và làm bài</summary>
+                    <p>{l.summary}</p>
+                    <p>
+                      <strong>Ví dụ</strong> · {l.example}
+                    </p>
+                    {l.sources.map((s, i) => {
+                      const b = c.books.find((b) => b.id === s.bookId)!;
+                      return (
+                        <a
+                          key={i}
+                          href={b.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {b.title} · {s.locator} ↗
+                        </a>
+                      );
+                    })}
+                    <Quiz
+                      lesson={l}
+                      complete={() => {
+                        if (!finished(l))
+                          update({ ...data, bookDone: [...done, key(l)] });
+                      }}
+                    />
+                  </details>
                 </details>
               );
             })}

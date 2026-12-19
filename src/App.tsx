@@ -39,6 +39,9 @@ const grade = 10;
 const course = lessons.filter((l) => l.grade === grade);
 export type Data = {
   bookDone?: string[];
+  bookPath?: Record<string, import("./bookPath").LessonProgress>;
+  lastBook?: Record<string, string>;
+  lastLesson?: Record<string, string>;
   journal?: Journal;
   shift?: ShiftData;
   review?: Review;
