@@ -38,6 +38,7 @@ const keys = Object.keys(subjects) as Subject[];
 const grade = 10;
 const course = lessons.filter((l) => l.grade === grade);
 export type Data = {
+  bookDone?: string[];
   journal?: Journal;
   shift?: ShiftData;
   review?: Review;

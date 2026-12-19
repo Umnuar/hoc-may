@@ -113,6 +113,7 @@
 }
 .hm-path .is-current {
   background: var(--study-tint);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 .hm-path .is-current .path-node {
   background: #5746c5;

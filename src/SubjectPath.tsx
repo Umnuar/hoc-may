@@ -1,3 +1,4 @@
+import { BookStudy } from "./BookStudy";
 import { site } from "./site";
 import type { Data } from "./App";
 import { LessonTimeline } from "./LessonTimeline";
@@ -19,6 +20,7 @@ import {
   Bookmark,
   Search,
 } from "lucide-react";
+import { getMotif } from "./motifs";
 const keys = Object.keys(subjects) as Subject[];
 function dateKey(d: Date) {
   return d.toLocaleDateString("sv-SE");
@@ -70,7 +72,21 @@ export function SubjectPath({
   ) : (
     <>
       <div className="heading">
-        <h2>{page === 5 ? "Đã lưu" : subjects[filter as Subject]}</h2>
+        <h2>
+          {page === 5
+            ? "Đã lưu"
+            : Object.hasOwn(subjects, filter)
+              ? subjects[filter as Subject]
+              : ""}
+          {(() => {
+            const Motif = page === 5 ? null : getMotif(filter);
+            return Motif ? (
+              <span className="subject-motif">
+                <Motif size={28} />
+              </span>
+            ) : null;
+          })()}
+        </h2>
       </div>
       {page !== 5 && (
         <div className="subjectTools">
@@ -94,6 +110,9 @@ export function SubjectPath({
             </>
           )}
         </div>
+      )}
+      {grade === 10 && page === 1 && (
+        <BookStudy key={filter} subject={filter} data={data} update={update} />
       )}
       <div className="filters">
         {page === 5 && (

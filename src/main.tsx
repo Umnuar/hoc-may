@@ -15,3 +15,4 @@ import "./dictation.css";
 import "./listening.css";
 import "./motion.css";
 import "./desktop.css";
+import "./bookStudy.css";

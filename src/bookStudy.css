@@ -1,0 +1,192 @@
+.bookStudy {
+  --accent: #5844c5;
+  --success: #167057;
+  margin: 16px 0;
+  padding: 0 clamp(10px, 2vw, 22px);
+  background: var(--study-tint, #f2efff);
+  color: #25203e;
+  border-radius: 18px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+[data-theme="night"] .bookStudy {
+  --accent: #d0c7ff;
+  --success: #80e0bf;
+  color: #faf9ff;
+  background: #282943;
+}
+.bookStudy summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 14px 26px 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  position: relative;
+  list-style: none;
+}
+.bookStudy summary::-webkit-details-marker {
+  display: none;
+}
+.bookStudy summary::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  opacity: 0.6;
+  transform: translateY(-50%) rotate(-45deg);
+  transition: transform 0.16s ease;
+}
+.bookStudy[open] > summary::after,
+.bookStudy details[open] > summary::after {
+  transform: translateY(-65%) rotate(45deg);
+}
+.book-motif {
+  display: inline-flex;
+  color: var(--accent);
+  opacity: 0.9;
+  flex: 0 0 auto;
+}
+.book-motif svg {
+  display: block;
+}
+.bookStudy > summary,
+.bookStudy a {
+  color: var(--accent);
+}
+.bookStudy small,
+.bookStudy a {
+  display: block;
+  font-weight: 500;
+}
+.bookStudy a {
+  padding: 8px 0;
+}
+.bookStudy details {
+  border-top: 1px solid #8783ab55;
+}
+.bookStudy > details {
+  border-top: 1.5px solid #8783ab66;
+}
+.bookStudy .bookChapter > summary {
+  padding: 15px 26px 12px 0;
+  font-size: 1.03em;
+}
+.bookStudy .bookChapterTitle {
+  font-weight: 700;
+}
+.bookStudy .bookChapter > summary > small {
+  font-size: 0.85em;
+  opacity: 0.84;
+}
+.bookStudy .bookChapter > p {
+  font-size: 0.92em;
+  opacity: 0.85;
+  margin: 0 0 10px;
+}
+.bookStudy .bookLesson {
+  border-top: 1px dashed #8783ab44;
+  border-left: 2px solid #8783ab55;
+  margin-left: 10px;
+  padding-left: 12px;
+}
+.bookStudy .bookLesson > summary {
+  font-weight: 500;
+  font-size: 0.96em;
+  padding: 11px 26px 11px 14px;
+}
+.bookStudy .bookLesson > summary::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.5;
+  transform: translateY(-50%);
+}
+.bookStudy .bookLesson.is-current {
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-radius: 0 12px 12px 0;
+  padding-right: 10px;
+}
+.bookStudy .bookLesson.is-current > summary {
+  font-weight: 650;
+}
+.bookStudy .bookLesson.is-current > summary::before {
+  opacity: 1;
+  width: 7px;
+  height: 7px;
+}
+.bookStudy .bookLesson.is-done > summary::before {
+  background: var(--success);
+  opacity: 0.95;
+}
+.bookStudy .bookCurrent,
+[data-theme="night"] .bookStudy .bookCurrent {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.bookStudy p {
+  white-space: pre-line;
+}
+.bookTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bookStudy button {
+  border: 1px solid #8783ab88;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  text-align: left;
+  justify-content: flex-start;
+  color: inherit;
+  max-width: 100%;
+}
+.bookStudy button:hover,
+.bookStudy button[aria-pressed="true"] {
+  background: #6954da22;
+  color: var(--accent);
+  border-color: currentColor;
+}
+.bookStudy fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 18px 0;
+}
+.bookStudy legend {
+  font-weight: 600;
+  max-width: 100%;
+}
+.bookStudy fieldset button {
+  width: 100%;
+  margin: 6px 0;
+}
+.bookStudy fieldset button:disabled {
+  cursor: default;
+}
+.bookStudy details[open] {
+  padding-bottom: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bookStudy summary::after {
+    transition: none;
+  }
+}

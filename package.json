@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "tsx --test tests.mjs paragraph.test.mjs dictation.test.mjs",
+    "test": "tsx --test tests.mjs paragraph.test.mjs dictation.test.mjs curriculum.test.mjs merge-curriculum.test.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",

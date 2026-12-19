@@ -224,6 +224,20 @@ i {
 dialog h2 {
   margin: 0;
 }
+.heading h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.subject-motif {
+  display: inline-flex;
+  color: var(--purple, #6954da);
+  opacity: 0.9;
+  flex: 0 0 auto;
+}
+.subject-motif svg {
+  display: block;
+}
 .heading button,
 .top b {
   font-size: 14px;
