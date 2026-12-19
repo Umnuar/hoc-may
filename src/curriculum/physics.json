@@ -300,7 +300,7 @@
           "choices": [
             "Loại bỏ các lần đo lệch dự đoán rồi lấy trung bình phần còn lại",
             "Kết luận toàn bộ phép đo bị lỗi vì lí thuyết luôn đúng tuyệt đối",
-            "Rà soát điều kiện thí nghiệm và xem xét chỉnh sửa, mở rộng mô hình",
+            "Rà soát điều kiện đo và xem xét chỉnh sửa, mở rộng mô hình",
             "Chỉnh bớt số liệu đo cho khớp với đường lí thuyết ban đầu"
           ],
           "answer": 2,
@@ -310,7 +310,7 @@
           "prompt": "Hiện tượng nào sau đây thuộc phạm vi nghiên cứu đặc trưng của Vật lí hiện đại (từ đầu thế kỉ XX) thay vì Vật lí cổ điển?",
           "choices": [
             "Tính quãng đường phanh ô tô chạy 60 km/h trên đường nhựa phẳng",
-            "Khảo sát hạt sơ cấp chuyển động gần tốc độ ánh sáng trong máy gia tốc",
+            "Khảo sát hạt sơ cấp bay gần tốc độ ánh sáng trong máy gia tốc",
             "Tính áp suất nước tại đáy bể chứa đứng yên có độ sâu 2 m",
             "Xác định lực căng dây cáp nâng cabin thang máy chuyển động đều"
           ],
@@ -380,7 +380,7 @@
         {
           "prompt": "Trong thí nghiệm quang học dùng đèn chiếu tia laser công suất thấp, thao tác nào bắt buộc phải tuân thủ để bảo vệ mắt?",
           "choices": [
-            "Không chiếu tia laser vào mắt và tránh tia phản xạ qua gương vào mắt",
+            "Không chiếu tia laser hay tia phản xạ qua gương vào mắt",
             "Nhìn nhanh vào đầu phát ở khoảng cách gần để kiểm tra đèn đã sáng",
             "Đeo kính cận thông thường rồi nhìn dọc trục chùm tia để căn chỉnh",
             "Tắt đèn phòng và đặt mắt ngang tầm tia để nhìn rõ đường truyền"
@@ -416,7 +416,7 @@
             "Giảm điện áp nguồn về mức nhỏ rồi tháo dây khi nguồn vẫn bật",
             "Cầm phần vỏ nhựa hai đầu dây và đổi chốt cắm khi mạch đang đóng",
             "Đặt mạch lên khăn ẩm để tránh tĩnh điện rồi mới tháo điện trở",
-            "Ngắt công tắc nguồn điện hoặc rút phích cắm trước khi chỉnh mạch"
+            "Ngắt công tắc nguồn hoặc rút phích cắm trước khi chỉnh mạch"
           ],
           "answer": 3,
           "explanation": "Ngắt nguồn điện trước khi thay đổi sơ đồ mạch giúp phòng tránh điện giật, chập mạch và hư hỏng ampe kế, vôn kế."
@@ -425,7 +425,7 @@
           "prompt": "Trong khi lắp mạch đo điện trở, bạn phát hiện dây nguồn bị nứt hở lõi đồng. Xử lí nào đúng quy tắc an toàn?",
           "choices": [
             "Đo bằng vôn kế vào chỗ hở xem có điện rồi mới đổi dây khác",
-            "Không cắm nguồn, tách riêng dây hỏng và báo giáo viên đổi dây khác",
+            "Không cắm nguồn, tách dây hỏng và báo giáo viên đổi dây mới",
             "Để nguyên dây trên bàn nhưng chuyển sang lỗ cắm khác cho nhóm sau",
             "Quấn tạm bằng băng dính giấy khô quanh chỗ nứt rồi dùng tiếp"
           ],
@@ -438,7 +438,7 @@
             "Đổ nước lạnh vào bình vừa sôi để hạ nhiệt nhanh trước khi cất",
             "Đặt bình sát mép bàn thí nghiệm để dễ đọc vạch chia từ xa hơn",
             "Cúi sát mặt ngay trên miệng bình để đọc vạch nhiệt kế chính xác",
-            "Dùng kẹp hoặc găng chịu nhiệt khi nhấc bình và để xa vật dễ cháy"
+            "Dùng kẹp hoặc găng chịu nhiệt khi nhấc bình, để xa vật dễ cháy"
           ],
           "answer": 3,
           "explanation": "Dụng cụ thủy tinh nóng có thể gây bỏng và dễ vỡ do sốc nhiệt nếu gặp nước lạnh; phải dùng kẹp/găng chịu nhiệt và giữ khoảng cách an toàn."
@@ -497,7 +497,7 @@
           "choices": [
             "Dùng cân điện tử đọc trực tiếp khối lượng quả cầu kim loại",
             "Dùng đồng hồ bấm giây đo trực tiếp thời gian chạy một vòng sân",
-            "Đo dài và rộng mặt bàn bằng thước rồi nhân lại để tính diện tích",
+            "Đo dài và rộng mặt bàn bằng thước rồi nhân tính diện tích",
             "Dùng nhiệt kế thủy ngân đọc trực tiếp nhiệt độ cốc nước ấm"
           ],
           "answer": 2,
@@ -666,7 +666,7 @@
           "prompt": "Hai học sinh cùng xuất phát từ cổng trường A đến thư viện B. Bạn An đi theo lối thẳng dài 2,4 km, bạn Bình đi theo đường vòng dài 3,1 km. Phát biểu nào đúng?",
           "choices": [
             "Bình có độ lớn độ dịch chuyển lớn hơn An 0,7 km vì đi xa hơn",
-            "Cùng vectơ độ dịch chuyển nhưng Bình đi quãng đường dài hơn 0,7 km",
+            "Cùng độ dịch chuyển nhưng Bình đi quãng đường dài hơn 0,7 km",
             "Hai bạn có cùng quãng đường 2,4 km do cùng điểm đầu và cuối",
             "Độ dịch chuyển của cả hai bạn bằng nhau và đều bằng 0"
           ],
@@ -864,7 +864,7 @@
           "choices": [
             "Để kéo dài thời gian chắn tia Δt giúp đồng hồ dễ đếm hơn",
             "Vì cổng quang điện chỉ nhận diện được vật rộng dưới 3 cm",
-            "Để Δt rất ngắn, giúp v_tb = d/Δt gần sát tốc độ tức thời tại cổng",
+            "Để Δt rất ngắn nên d/Δt gần sát tốc độ tức thời tại cổng",
             "Để khối lượng tấm chắn rất nhỏ so với khối lượng xe trượt"
           ],
           "answer": 2,
@@ -909,7 +909,7 @@
             "Loại bỏ hoàn toàn lực ma sát giữa xe trượt và máng đo",
             "Giảm sai số dụng cụ của phép đo thời gian về đúng bằng 0",
             "Tính thẳng tốc độ mà không cần đo khoảng cách bằng thước",
-            "Loại sai số phản xạ bấm tay và đo được khoảng thời gian rất ngắn"
+            "Loại sai số bấm tay và đo được khoảng thời gian rất ngắn"
           ],
           "answer": 3,
           "explanation": "Cổng quang điện đóng/ngắt bộ đếm tự động bằng tia hồng ngoại nên loại trừ độ trễ phản xạ của mắt và tay người, đồng thời đạt độ chia nhỏ tới 0,001 s."
@@ -1116,7 +1116,7 @@
           "choices": [
             "Khi gia tốc mang dấu âm thì vật luôn chuyển động chậm dần",
             "Khi gia tốc khác 0 và không đổi thì vận tốc cũng giữ nguyên",
-            "Vật có thể có vận tốc tức thời bằng 0 trong khi gia tốc vẫn khác 0",
+            "Vật có thể có vận tốc tức thời bằng 0 mà gia tốc vẫn khác 0",
             "Khi vật đạt tốc độ lớn nhất thì gia tốc cũng đạt lớn nhất"
           ],
           "answer": 2,
@@ -1415,7 +1415,7 @@
         {
           "prompt": "Trong bộ thí nghiệm đo gia tốc rơi tự do, vì sao phải dùng dây dọi và vít chỉnh chân đế trước khi tiến hành thả vật?",
           "choices": [
-            "Để thanh trụ thẳng đứng, vật rơi qua tâm cổng quang và đúng số đo thước",
+            "Để thanh trụ thẳng đứng, vật rơi qua tâm cổng đúng vạch thước",
             "Để làm tăng độ lớn gia tốc trọng trường ngay tại bàn thí nghiệm",
             "Để khử ảnh hưởng của từ trường Trái Đất lên nam châm điện giữ vật",
             "Để bù sai số hệ thống của đồng hồ hiện số mà không cần chỉnh về 0"
@@ -1484,7 +1484,7 @@
             "Vì bóng nhựa rỗng chịu lực đẩy hướng lên lớn hơn trọng lực",
             "Vì nam châm điện đẩy mạnh làm bóng nhựa lệch khỏi cổng quang",
             "Vì vật có khối lượng càng lớn thì gia tốc rơi tự do g càng lớn",
-            "Để nam châm giữ được và lực cản không khí rất nhỏ so với trọng lực"
+            "Để nam châm giữ được và giảm ảnh hưởng lực cản không khí"
           ],
           "answer": 3,
           "explanation": "Trụ thép có tính nhiễm từ để nam châm điện giữ cố định và có trọng lượng lớn so với lực cản không khí trên quãng đường ngắn, giảm sai số hệ thống do sức cản gió."
@@ -1762,7 +1762,7 @@
           "choices": [
             "Có lực đẩy ngược chiều chuyển động tác dụng vào vai hành khách",
             "Luồng không khí trong khoang xe dồn mạnh về sau đẩy thân người",
-            "Chân tiến theo sàn xe còn thân trên giữ xu hướng đứng yên do quán tính",
+            "Chân tiến theo sàn còn thân trên giữ đứng yên do quán tính",
             "Trọng lực tác dụng lên người đột ngột lệch phương về phía sau"
           ],
           "answer": 2,
@@ -1785,7 +1785,7 @@
             "Lực hút tĩnh điện giữa tay và nước đổi thành lực đẩy khi dừng",
             "Áp suất không khí phía trước giảm mạnh kéo giọt nước rời tay",
             "Trọng lực tác dụng lên giọt nước tăng đột biến lúc tay dừng lại",
-            "Quán tính làm giọt nước tiếp tục chuyển động theo hướng cũ khi tay dừng"
+            "Quán tính giữ giọt nước tiếp tục chuyển động khi tay dừng lại"
           ],
           "answer": 3,
           "explanation": "Khi bàn tay dừng đột ngột, các giọt nước bám lỏng trên da vẫn giữ vận tốc theo quán tính nên tách khỏi tay và văng đi."
@@ -1815,7 +1815,7 @@
         {
           "prompt": "Vì sao người ngồi trên ô tô cần thắt dây đai an toàn trước khi xe lăn bánh?",
           "choices": [
-            "Giữ người giảm tốc cùng xe, ngăn lao về trước theo quán tính khi phanh gấp",
+            "Giữ người giảm tốc cùng xe, tránh lao về trước do quán tính",
             "Cân bằng trọng lực để giảm áp lực hành khách lên mặt ghế ngồi",
             "Tăng ma sát giữa bánh xe và mặt đường giúp rút ngắn quãng phanh",
             "Giảm quán tính của cơ thể hành khách khi xe chạy ở tốc độ cao"
@@ -1933,7 +1933,7 @@
             "Gia tốc hướng sang trái và xe chuyển động nhanh dần sang phải",
             "Gia tốc hướng sang phải và xe chuyển động nhanh dần sang phải",
             "Gia tốc bằng 0 vì hợp lực chỉ đổi hướng chứ không đổi tốc độ",
-            "Gia tốc hướng sang trái cùng hướng hợp lực và xe chuyển động chậm dần"
+            "Gia tốc hướng sang trái cùng hợp lực, xe chuyển động chậm dần"
           ],
           "answer": 3,
           "explanation": "Gia tốc luôn cùng hướng với hợp lực (hướng sang trái); do ngược chiều với vận tốc đang hướng sang phải nên xe chuyển động chậm dần."
@@ -2047,7 +2047,7 @@
           "choices": [
             "Vì lực ngựa kéo xe thực tế luôn lớn hơn lực xe kéo ngược lại ngựa",
             "Vì định luật 3 Newton chỉ đúng khi hệ đứng yên, không đúng lúc chạy",
-            "Vì hai lực đặt lên hai vật khác nhau; mỗi vật tiến lên nhờ hợp lực đặt lên nó",
+            "Hai lực đặt lên hai vật khác nhau; mỗi vật tiến nhờ hợp lực lên nó",
             "Vì khối lượng ngựa lớn hơn xe nên lực kéo của ngựa thắng lực giữ của xe"
           ],
           "answer": 2,
@@ -2652,7 +2652,7 @@
       "id": "physics-sgk-b22",
       "unitId": "physics-sgk-3",
       "title": "Thực hành: Tổng hợp lực",
-      "summary": "Thực hành gồm hai thí nghiệm: (1) tổng hợp hai lực đồng quy trên bảng từ bằng hai lực kế và vòng nhẫn nối lò xo (hoặc lực kế thứ ba/ròng rọc cố định) để kiểm chứng quy tắc hình bình hành; (2) tổng hợp hai lực song song cùng chiều trên thanh nhẹ chia vạch nằm ngang (hoặc đã hiệu chỉnh trọng lượng thanh), dùng lực kế giữ cân bằng để kiểm chứng hợp lực cùng chiều có độ lớn F = F₁ + F₂ và giá nằm giữa hai giá lực thành phần (gần lực lớn hơn) thỏa F₁d₁ = F₂d₂ (d₁, d₂ là khoảng cách vuông góc từ giá F₁, F₂ tới giá hợp lực F). Cần hiệu chỉnh số 0 lực kế, tránh ma sát và thị sai, đo lặp ở nhiều góc để giảm sai số.",
+      "summary": "Thực hành gồm hai thí nghiệm: (1) tổng hợp hai lực đồng quy trên bảng từ bằng hai lực kế và vòng nhẫn nối lò xo để kiểm chứng quy tắc hình bình hành; (2) tổng hợp hai lực song song cùng chiều trên thanh nhẹ chia vạch treo bằng hai lò xo trên bảng thép để kiểm chứng F = F₁ + F₂ và quy tắc chia trong F₁d₁ = F₂d₂. Trong đó d₁ và d₂ là khoảng cách vuông góc từ giá mỗi lực thành phần đến giá hợp lực. Cần hiệu chỉnh số 0 của lực kế và tránh thị sai khi đọc kết quả.",
       "example": "Ví dụ: hai lực đồng quy 3 N và 4 N tạo góc 90° cho hợp lực lí thuyết 5 N, đối chiếu với lực kế; trên thanh nhẹ nằm ngang, hai quả nặng 2 N tại A và 4 N tại B cách nhau 30 cm có hợp lực 6 N đặt tại O trên đoạn AB, cách A đúng 20 cm và cách B đúng 10 cm.",
       "questions": [
         {
@@ -2724,7 +2724,7 @@
         {
           "prompt": "Khi thao tác với các lực kế trên bảng từ thẳng đứng trong bài thực hành tổng hợp lực, lưu ý kĩ thuật nào sau đây giúp giảm sai số đo?",
           "choices": [
-            "Giữ dây và lực kế song song mặt bảng, không cọ xát, nhìn vuông góc vạch",
+            "Giữ dây và lực kế song song bảng, không cọ xát, đọc vuông góc",
             "Áp sát thân lực kế vào bảng để cố định rồi đọc khi dây hơi lệch",
             "Chỉnh số 0 lực kế khi đặt nằm ngang rồi treo đứng lên bảng để đo",
             "Kéo dây hơi chếch khỏi mặt bảng để tránh cọ xát rồi đọc góc nghiêng"
@@ -2944,7 +2944,7 @@
           "prompt": "Một máy điều hòa ghi công suất định mức 1,5 kW và hóa đơn điện ghi mức tiêu thụ trong tháng là 90 kWh. Nhận định nào sau đây phân biệt ĐÚNG hai đơn vị kW và kWh?",
           "choices": [
             "kWh đo công suất trong một giờ, còn kW đo công suất tức thời",
-            "kW là đơn vị đo công suất, còn kWh là đơn vị đo công hoặc năng lượng điện",
+            "kW đo công suất, còn kWh đo công hoặc năng lượng điện",
             "Cả kW và kWh đều đo công suất, với 1 kWh gấp 3 600 lần 1 kW",
             "kW đo điện năng tiêu thụ, còn kWh đo công suất trung bình"
           ],
@@ -3094,7 +3094,7 @@
             "Đẩy theo ván nghiêng có công trọng lực −300 J, gấp đôi nâng thẳng",
             "Đẩy theo ván nghiêng có công trọng lực −75 J, bằng nửa nâng thẳng",
             "Nâng thẳng có công trọng lực +150 J còn đẩy theo ván bằng −150 J",
-            "Đều bằng −150 J vì công trọng lực không phụ thuộc hình dạng đường đi"
+            "Đều bằng −150 J vì công trọng lực không phụ thuộc đường đi"
           ],
           "answer": 3,
           "explanation": "Trọng lực là lực thế nên công của nó chỉ phụ thuộc độ chênh lệch độ cao đầu và cuối: A_P = −mgh = −10·10·1,5 = −150 J cho cả hai cách."
@@ -3193,7 +3193,7 @@
           "explanation": "Trên quỹ đạo cung tròn, lực căng dây hướng vào tâm nên luôn vuông góc với phương tiếp tuyến của chuyển động, do đó công của lực căng bằng 0."
         },
         {
-          "prompt": "Một kiện hàng khối lượng 3 kg trượt không vận tốc đầu từ đỉnh một con dốc cao 8 m xuống chân dốc đạt tốc độ 10 m/s (lấy g = 10 m/s²). Độ lớn công của lực ma sát tác dụng lên kiện hàng trên suốt con dốc bằng bao nhiêu?",
+          "prompt": "Một xe trượt khối lượng 3 kg bắt đầu trượt từ nghỉ ở đỉnh một cầu trượt cao 8 m; khi tới chân cầu trượt xe đạt tốc độ 10 m/s (lấy g = 10 m/s²). Độ lớn công của lực ma sát tác dụng lên xe trên suốt cầu trượt bằng bao nhiêu?",
           "choices": [
             "390 J",
             "240 J",
@@ -3201,7 +3201,7 @@
             "90 J"
           ],
           "answer": 3,
-          "explanation": "Chọn mốc thế năng tại chân dốc: cơ năng ở đỉnh dốc W₁ = mgh = 3·10·8 = 240 J; cơ năng ở chân dốc W₂ = ½·3·10² = 150 J. Do chỉ có thêm ma sát trượt sinh công cản, độ lớn công lực ma sát bằng độ giảm cơ năng: 240 − 150 = 90 J."
+          "explanation": "Chọn mốc thế năng tại chân cầu trượt: cơ năng ở đỉnh W₁ = mgh = 3·10·8 = 240 J; cơ năng ở chân W₂ = ½·3·10² = 150 J. Do chỉ có thêm ma sát trượt sinh công cản, độ lớn công lực ma sát bằng độ giảm cơ năng: 240 − 150 = 90 J."
         },
         {
           "prompt": "Từ cùng đỉnh vách đá cao h so với mặt biển, người ta ném hai viên đá với cùng tốc độ ban đầu v₀: viên 1 ném ngang, viên 2 ném xiên lên hợp phương ngang góc 45° (bỏ qua lực cản không khí). So sánh tốc độ hai viên đá ngay trước khi chạm mặt nước.",
@@ -3669,7 +3669,7 @@
             "Vì đồng hồ hiện số cần nhập khối lượng phụ kiện mới đếm được",
             "Vì tấm chắn sáng và chốt gắn làm đổi chiều vận tốc của xe",
             "Vì phụ kiện gắn thêm luôn có khối lượng lớn hơn phần thân xe",
-            "Vì động lượng tính theo tổng khối lượng cùng chuyển động với xe"
+            "Vì động lượng tính theo tổng khối lượng cùng chuyển động"
           ],
           "answer": 3,
           "explanation": "Các phụ kiện gắn cứng lên xe chuyển động cùng vận tốc với xe nên đóng góp trực tiếp vào m trong p = mv."
@@ -3844,7 +3844,7 @@
             "Vì khối lượng hiệu dụng của vật đổi dọc đường tròn",
             "Vì tốc độ góc chất điểm tăng đều theo thời gian",
             "Vì bán kính quỹ đạo co giãn dưới tác dụng lực kéo",
-            "Vì vectơ vận tốc luôn đổi hướng liên tục dọc quỹ đạo tròn"
+            "Vì vectơ vận tốc luôn đổi hướng dọc quỹ đạo tròn"
           ],
           "answer": 3,
           "explanation": "Gia tốc là tốc độ biến thiên của vectơ vận tốc; dù độ lớn v không đổi, hướng của v⃗ thay đổi liên tục nên tồn tại gia tốc hướng tâm vuông góc v⃗."
@@ -3957,7 +3957,7 @@
           "prompt": "Nếu kéo dãn một lò xo thép bằng lực vượt quá giới hạn đàn hồi của nó rồi thả tay ra, điều gì sẽ xảy ra?",
           "choices": [
             "Lò xo tự co ngắn lại nhỏ hơn chiều dài ban đầu",
-            "Lò xo không về hết chiều dài ban đầu mà bị biến dạng dẻo",
+            "Lò xo không về chiều dài ban đầu mà bị biến dạng dẻo",
             "Độ cứng lò xo tăng gấp đôi nhưng giữ nguyên hình dạng",
             "Lò xo vẫn khôi phục đúng chiều dài tự nhiên sau đó"
           ],
