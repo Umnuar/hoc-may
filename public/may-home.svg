@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" role="img" aria-label="Mèo Mây đang học bài bên bàn học ấm áp">
+  <defs>
+    <linearGradient id="lampGlow" x1="180" y1="20" x2="180" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffe6b5" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#f7c79a" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="sweater" x1="120" y1="150" x2="240" y2="222" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5a50c6"/>
+      <stop offset="100%" stop-color="#3e3699"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft cozy ambient backdrop -->
+  <ellipse cx="182" cy="128" rx="136" ry="96" fill="url(#lampGlow)"/>
+  <path d="M56 176c-18 0-28-12-26-26 2-12 13-20 25-19 5-17 24-28 42-22 10-16 34-21 51-10 14-14 40-12 52 5 18-8 41-2 48 16 16 0 28 12 26 27-2 15-15 29-34 29H56Z" fill="#fff8ec" opacity="0.72"/>
+
+  <!-- Floating study motifs -->
+  <g stroke="#2a233d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Warm sparkle left -->
+    <path d="M62 62q2 10 10 12-8 2-10 12-2-10-10-12 8-2 10-12Z" fill="#ffd166"/>
+    <!-- Tiny sparkle right -->
+    <path d="M294 56q1.5 7 7 8.5-5.5 1.5-7 8.5-1.5-7-7-8.5 5.5-1.5 7-8.5Z" fill="#f3945d"/>
+    <!-- Floating mini badge: parabola & Aa -->
+    <g transform="translate(50 102) rotate(-10)">
+      <rect x="0" y="0" width="44" height="34" rx="10" fill="#fffdf7"/>
+      <path d="M9 24q13-20 26 0" stroke="#4f46b5" stroke-width="2.6"/>
+      <circle cx="22" cy="14" r="2.5" fill="#eb7a44" stroke="none"/>
+    </g>
+    <g transform="translate(274 96) rotate(9)">
+      <rect x="0" y="0" width="44" height="34" rx="10" fill="#fffdf7"/>
+      <text x="10" y="23" fill="#4f46b5" stroke="none" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Aa</text>
+    </g>
+  </g>
+
+  <!-- Desk surface -->
+  <rect x="34" y="198" width="292" height="18" rx="9" fill="#d99262" stroke="#2a233d" stroke-width="3"/>
+  <path d="M56 207h96m42 0h102" stroke="#b97043" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Cat May body & cozy indigo sweater -->
+  <g stroke="#2a233d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Shoulders / sweater -->
+    <path d="M126 198c4-32 23-50 54-50s50 18 54 50H126Z" fill="url(#sweater)"/>
+    <!-- Cream collar + apricot neckerchief knot -->
+    <path d="M156 150q24 14 48 0l-8 14q-16 8-32 0Z" fill="#f28752"/>
+    <path d="M174 162l-7 13 13-4 13 4-7-13Z" fill="#f28752"/>
+
+    <!-- Cat head -->
+    <path d="M124 112c-4-34 5-56 17-54 11 2 22 15 27 20 8-2 17-2 25 0 5-5 16-18 27-20 12-2 21 20 17 54 10 26-7 54-56.5 54s-66.5-28-56.5-54Z" fill="#fffaf0"/>
+    <!-- Inner ears -->
+    <path d="M134 94l3-24 18 16M227 94l-3-24-18 16" fill="#f7b29e" stroke="none"/>
+    <!-- Soft forehead tabby wisps -->
+    <path d="M173 79v9m8-10v10m8-9v8" stroke="#c9b8a7" stroke-width="2.6"/>
+
+    <!-- Warm spectacles / study eyes -->
+    <g fill="#2a233d" stroke="none">
+      <ellipse cx="158" cy="117" rx="5.2" ry="7.2"/>
+      <ellipse cx="204" cy="117" rx="5.2" ry="7.2"/>
+      <circle cx="156" cy="114.5" r="2" fill="#fff"/>
+      <circle cx="202" cy="114.5" r="2" fill="#fff"/>
+    </g>
+    <!-- Round apricot-gold study glasses -->
+    <circle cx="158" cy="117" r="14" fill="#ffffff" fill-opacity="0.28" stroke="#d97542" stroke-width="2.6"/>
+    <circle cx="204" cy="117" r="14" fill="#ffffff" fill-opacity="0.28" stroke="#d97542" stroke-width="2.6"/>
+    <path d="M172 117h18" stroke="#d97542" stroke-width="2.6"/>
+
+    <!-- Blush cheeks -->
+    <ellipse cx="141" cy="131" rx="8.5" ry="4.8" fill="#f7a896" stroke="none"/>
+    <ellipse cx="221" cy="131" rx="8.5" ry="4.8" fill="#f7a896" stroke="none"/>
+
+    <!-- Nose & happy cat mouth -->
+    <path d="M178 124h6l-3 4Z" fill="#2a233d"/>
+    <path d="M171 131q5 7 10 0 5 7 10 0" fill="none" stroke-width="2.8"/>
+
+    <!-- Whiskers -->
+    <path d="M123 121l-18-4M124 128l-18 3M238 121l18-4M237 128l18 3" stroke-width="2.4"/>
+
+    <!-- Open notebook on desk -->
+    <path d="M108 198l14-27c24-4 44-1 58 8 14-9 34-12 58-8l14 27c-26-3-51-1-72 6-21-7-46-9-72-6Z" fill="#fffdf8"/>
+    <path d="M180 179v25" stroke="#4f46b5" stroke-width="2.4"/>
+    <path d="M130 181c14-1 26 1 36 5m-40 5c15-1 28 1 39 5m28-10c11-4 23-6 36-5m-35 10c12-4 24-6 38-5" stroke="#b9b1d4" stroke-width="2.2"/>
+
+    <!-- Cat paws resting beside notebook -->
+    <ellipse cx="129" cy="195" rx="15" ry="10" fill="#fffaf0"/>
+    <ellipse cx="231" cy="195" rx="15" ry="10" fill="#fffaf0"/>
+    <path d="M124 198v-5m9 5v-5m94 5v-5m9 5v-5" stroke-width="2.2"/>
+
+    <!-- Apricot pencil resting on left -->
+    <g transform="translate(82 184) rotate(-24)">
+      <rect x="-5" y="-26" width="10" height="36" rx="3" fill="#f28752"/>
+      <path d="M-5 10l5 11 5-11Z" fill="#ffefd6"/>
+      <path d="M-2 17l2 4 2-4Z" fill="#2a233d"/>
+      <rect x="-5" y="-31" width="10" height="7" rx="2" fill="#f6c75c"/>
+    </g>
+
+    <!-- Steaming warm mug on right -->
+    <g transform="translate(274 166)">
+      <path d="M22 8c11-1 14 14 0 16" fill="none" stroke-width="3.2"/>
+      <path d="M0 4h24v22c0 6-5 10-12 10S0 32 0 26V4Z" fill="#f28752"/>
+      <ellipse cx="12" cy="4" rx="12" ry="3.5" fill="#fff4e0"/>
+      <path d="M8-4q-4-6 1-11m9 9q-4-6 1-11" stroke="#c99f7d" stroke-width="2.2" fill="none"/>
+    </g>
+  </g>
+</svg>

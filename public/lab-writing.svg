@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 96" fill="none" aria-hidden="true">
+  <g stroke="#2a233d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tilted cream sheet -->
+    <g transform="rotate(-6 52 50)">
+      <rect x="18" y="14" width="60" height="70" rx="12" fill="#fffdf8"/>
+      <path d="M30 31h34M30 43h28M30 55h34M30 67h20" stroke="#9d95d8" stroke-width="2.6"/>
+      <path d="M30 43h14" stroke="#4f46b5" stroke-width="3"/>
+    </g>
+    <!-- Fountain pen in indigo + gold nib -->
+    <g transform="translate(76 48) rotate(28)">
+      <path d="M-7-30h14v42l-7 16-7-16Z" fill="#574ec8"/>
+      <path d="M-7 12h14l-7 16Z" fill="#ffd166"/>
+      <path d="M0 16v9" stroke-width="2"/>
+      <rect x="-7" y="-36" width="14" height="8" rx="3" fill="#f28752"/>
+    </g>
+    <!-- Sparkle -->
+    <path d="M96 18q1.5 6 6 7.5-4.5 1.5-6 7.5-1.5-6-6-7.5 4.5-1.5 6-7.5Z" fill="#ffd166" stroke-width="2.2"/>
+  </g>
+</svg>

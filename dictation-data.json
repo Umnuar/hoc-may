@@ -1,0 +1,689 @@
+[
+  {
+    "id": 1,
+    "title": "First Snowfall",
+    "category": "short-stories",
+    "section": "Section 1",
+    "level": "A1",
+    "lines": [
+      [
+        "Today is November 26th.",
+        "Hôm nay là ngày 26 tháng 11.",
+        "Today is November twenty sixth."
+      ],
+      [
+        "It snowed all day today.",
+        "Hôm nay tuyết rơi suốt cả ngày."
+      ],
+      [
+        "Our garden is white.",
+        "Khu vườn nhà tôi trắng xóa."
+      ],
+      [
+        "My cat is at the door.",
+        "Mèo của tôi đang ở cửa."
+      ],
+      [
+        "I open the door.",
+        "Tôi mở cửa."
+      ],
+      [
+        "She puts one paw in the snow.",
+        "Nó đặt một chân lên tuyết."
+      ],
+      [
+        "She looks at me.",
+        "Nó nhìn tôi."
+      ],
+      [
+        "Then she runs back inside.",
+        "Rồi nó chạy ngay vào nhà."
+      ],
+      [
+        "Now she is asleep on my bed.",
+        "Giờ nó đang ngủ trên giường tôi."
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "title": "The Last Seat",
+    "category": "short-stories",
+    "section": "Section 1",
+    "level": "A2",
+    "lines": [
+      [
+        "There was one empty seat on the bus.",
+        "Trên xe buýt chỉ còn một ghế trống."
+      ],
+      [
+        "I sat down beside an old man.",
+        "Tôi ngồi xuống cạnh một ông cụ."
+      ],
+      [
+        "He was reading a book about birds.",
+        "Ông đang đọc một cuốn sách về các loài chim."
+      ],
+      [
+        "We talked until the last stop.",
+        "Chúng tôi trò chuyện đến tận trạm cuối."
+      ],
+      [
+        "I almost forgot to get off.",
+        "Tôi suýt quên xuống xe."
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "title": "At the Bakery",
+    "category": "english-conversations",
+    "section": "Section 1",
+    "level": "A1",
+    "lines": [
+      [
+        "Good morning! What would you like?",
+        "Chào buổi sáng! Bạn muốn mua gì?"
+      ],
+      [
+        "Can I have two rolls, please?",
+        "Cho tôi hai chiếc bánh mì nhỏ được không?"
+      ],
+      [
+        "Would you like a bag?",
+        "Bạn có cần túi không?"
+      ],
+      [
+        "No, thanks. I have one.",
+        "Không, cảm ơn. Tôi có túi rồi."
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Changing Our Plans",
+    "category": "english-conversations",
+    "section": "Section 1",
+    "level": "B1",
+    "lines": [
+      [
+        "Are we still meeting at the station?",
+        "Chúng mình vẫn gặp ở nhà ga chứ?"
+      ],
+      [
+        "My train has been delayed again.",
+        "Tàu của mình lại bị trễ rồi."
+      ],
+      [
+        "How about meeting at the cinema instead?",
+        "Hay là mình chuyển sang gặp ở rạp phim nhé?"
+      ],
+      [
+        "That sounds good. Save me a seat!",
+        "Được đấy. Giữ chỗ cho mình nhé!"
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "title": "A Hat for the Moon",
+    "category": "stories-for-kids",
+    "section": "Section 1",
+    "level": "A2",
+    "lines": [
+      [
+        "Rose thought the moon looked cold.",
+        "Rose nghĩ mặt trăng trông có vẻ lạnh."
+      ],
+      [
+        "She made a tiny red hat.",
+        "Cô bé làm một chiếc mũ đỏ nhỏ xíu."
+      ],
+      [
+        "She hung it on the tallest tree.",
+        "Cô bé treo mũ lên cây cao nhất."
+      ],
+      [
+        "In the morning, a bird was sleeping in it.",
+        "Sáng hôm sau, một chú chim đang ngủ trong chiếc mũ."
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "title": "The Shy Dragon",
+    "category": "stories-for-kids",
+    "section": "Section 1",
+    "level": "B1",
+    "lines": [
+      [
+        "A little dragon was afraid of fire.",
+        "Một chú rồng nhỏ rất sợ lửa."
+      ],
+      [
+        "Whenever he sneezed, he closed his eyes.",
+        "Mỗi khi hắt hơi, chú đều nhắm mắt."
+      ],
+      [
+        "One night, a storm blew out all the candles.",
+        "Một đêm nọ, cơn bão thổi tắt hết nến."
+      ],
+      [
+        "For once, everyone was glad to hear him sneeze.",
+        "Lần này, ai cũng vui khi nghe chú hắt hơi."
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "title": "A Parcel at Reception",
+    "category": "toeic",
+    "section": "Practice Test 1",
+    "level": "A2",
+    "lines": [
+      [
+        "A package arrived for you this morning.",
+        "Sáng nay có một bưu kiện gửi cho bạn."
+      ],
+      [
+        "We left it at the front desk.",
+        "Chúng tôi để nó ở quầy lễ tân."
+      ],
+      [
+        "Please bring your staff card.",
+        "Vui lòng mang theo thẻ nhân viên."
+      ],
+      [
+        "The office closes at five.",
+        "Văn phòng đóng cửa lúc năm giờ."
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "title": "A Change of Venue",
+    "category": "toeic",
+    "section": "Practice Test 2",
+    "level": "B2",
+    "lines": [
+      [
+        "The annual sales conference has been moved to the Grand Hotel.",
+        "Hội nghị kinh doanh thường niên đã được chuyển đến khách sạn Grand."
+      ],
+      [
+        "The original venue is undergoing repairs.",
+        "Địa điểm ban đầu đang được sửa chữa."
+      ],
+      [
+        "All existing reservations will be transferred automatically.",
+        "Mọi đặt chỗ hiện có sẽ được tự động chuyển sang địa điểm mới."
+      ],
+      [
+        "Please confirm your attendance by noon on Friday.",
+        "Vui lòng xác nhận tham dự trước trưa thứ Sáu."
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "title": "A Campus Tour",
+    "category": "ielts-listening",
+    "section": "Practice Test 1",
+    "level": "B1",
+    "lines": [
+      [
+        "Our tour begins outside the main library.",
+        "Chuyến tham quan bắt đầu bên ngoài thư viện chính."
+      ],
+      [
+        "The building on your left houses the student union.",
+        "Tòa nhà bên trái là trụ sở hội sinh viên."
+      ],
+      [
+        "Beyond the lake, you can see the sports centre.",
+        "Phía bên kia hồ, các bạn có thể thấy trung tâm thể thao."
+      ],
+      [
+        "We will finish at the science museum.",
+        "Chuyến đi sẽ kết thúc ở bảo tàng khoa học."
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Mapping Urban Noise",
+    "category": "ielts-listening",
+    "section": "Practice Test 2",
+    "level": "C1",
+    "lines": [
+      [
+        "Our research focused on how residents perceive urban noise.",
+        "Nghiên cứu của chúng tôi tập trung vào cách cư dân cảm nhận tiếng ồn đô thị."
+      ],
+      [
+        "Participants recorded sounds along their daily routes.",
+        "Người tham gia ghi âm trên những tuyến đường họ đi hằng ngày."
+      ],
+      [
+        "We then compared these recordings with their written accounts.",
+        "Sau đó chúng tôi đối chiếu các bản ghi âm với lời kể bằng văn bản của họ."
+      ],
+      [
+        "Loudness alone rarely explained the differences in their reactions.",
+        "Chỉ riêng độ lớn của âm thanh hiếm khi giải thích được sự khác biệt trong phản ứng của họ."
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Inside a Pottery Studio",
+    "category": "youtube",
+    "section": "Section 1",
+    "level": "B1",
+    "lines": [
+      [
+        "The artist starts with a lump of clay.",
+        "Nghệ nhân bắt đầu với một khối đất sét."
+      ],
+      [
+        "She presses it onto a spinning wheel.",
+        "Cô ép khối đất lên bàn xoay."
+      ],
+      [
+        "With wet hands, she slowly shapes a bowl.",
+        "Cô từ từ nặn một chiếc bát bằng đôi tay ướt."
+      ],
+      [
+        "The bowl must dry before it goes into the kiln.",
+        "Chiếc bát phải khô trước khi vào lò nung."
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Behind the Soundtrack",
+    "category": "youtube",
+    "section": "Section 1",
+    "level": "B2",
+    "lines": [
+      [
+        "This scene takes place in a crowded market.",
+        "Cảnh này diễn ra ở một khu chợ đông đúc."
+      ],
+      [
+        "Yet most of the sounds were recorded in a quiet studio.",
+        "Nhưng phần lớn âm thanh được thu trong phòng thu yên tĩnh."
+      ],
+      [
+        "The footsteps came from a pair of worn boots.",
+        "Tiếng bước chân được tạo ra bằng một đôi ủng cũ."
+      ],
+      [
+        "A handful of coins provided the final touch.",
+        "Một nắm đồng xu tạo nên điểm nhấn cuối cùng."
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Library Opens Late",
+    "category": "news",
+    "section": "Level B1",
+    "level": "B1",
+    "lines": [
+      [
+        "The town library will stay open until nine tonight.",
+        "Tối nay thư viện thị trấn sẽ mở cửa đến chín giờ."
+      ],
+      [
+        "Students requested longer hours during exam week.",
+        "Học sinh đề nghị kéo dài giờ mở cửa trong tuần thi."
+      ],
+      [
+        "Two study rooms are available upstairs.",
+        "Trên lầu có hai phòng học."
+      ],
+      [
+        "Visitors can reserve a desk online.",
+        "Khách đến thư viện có thể đặt bàn qua mạng."
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "title": "An Old Factory Gets a New Life",
+    "category": "news",
+    "section": "Level B2",
+    "level": "B2",
+    "lines": [
+      [
+        "A former textile factory is being turned into a public garden.",
+        "Một nhà máy dệt cũ đang được cải tạo thành vườn công cộng."
+      ],
+      [
+        "Local volunteers helped design the walking paths.",
+        "Tình nguyện viên địa phương đã góp sức thiết kế các lối đi bộ."
+      ],
+      [
+        "Several brick walls will remain as a reminder of the past.",
+        "Một số bức tường gạch sẽ được giữ lại để gợi nhớ quá khứ."
+      ],
+      [
+        "The first phase is due to open in spring.",
+        "Khu vực đầu tiên dự kiến mở cửa vào mùa xuân."
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "title": "The Value of a Pause",
+    "category": "ted-ed",
+    "section": "Section 1",
+    "level": "C1",
+    "lines": [
+      [
+        "A pause can feel surprisingly uncomfortable during a conversation.",
+        "Một khoảng lặng trong cuộc trò chuyện có thể khiến ta khó chịu đến bất ngờ."
+      ],
+      [
+        "We often rush to fill it with an unnecessary explanation.",
+        "Ta thường vội lấp đầy khoảng lặng bằng một lời giải thích không cần thiết."
+      ],
+      [
+        "Imagine allowing that silence to linger for a moment.",
+        "Hãy thử hình dung việc để sự im lặng ấy kéo dài thêm một chút."
+      ],
+      [
+        "What might the other person finally have time to say?",
+        "Khi ấy người kia có thể có đủ thời gian để nói điều gì?"
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "title": "What Maps Leave Out",
+    "category": "ted-ed",
+    "section": "Section 1",
+    "level": "C2",
+    "lines": [
+      [
+        "Every map is a deliberate act of selection.",
+        "Mỗi tấm bản đồ đều là kết quả của sự chọn lọc có chủ đích."
+      ],
+      [
+        "To make one feature legible, a cartographer must obscure countless others.",
+        "Để làm nổi bật một đặc điểm, người vẽ bản đồ phải làm mờ vô số đặc điểm khác."
+      ],
+      [
+        "Consider a railway diagram that distorts geographical distance for the sake of clarity.",
+        "Hãy nghĩ đến một sơ đồ đường sắt làm sai lệch khoảng cách địa lý để người xem dễ hiểu hơn."
+      ],
+      [
+        "Its apparent inaccuracy is precisely what makes it useful.",
+        "Chính sự thiếu chính xác bề ngoài ấy lại khiến nó hữu ích."
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Borrowing Field Equipment",
+    "category": "toefl-listening",
+    "section": "Practice Test 1",
+    "level": "B1",
+    "lines": [
+      [
+        "I need a camera for my biology project.",
+        "Em cần máy ảnh cho dự án sinh học."
+      ],
+      [
+        "Have you checked the equipment room?",
+        "Em đã hỏi ở phòng thiết bị chưa?"
+      ],
+      [
+        "They only lend cameras to graduate students.",
+        "Họ chỉ cho học viên sau đại học mượn máy ảnh."
+      ],
+      [
+        "In that case, ask your professor for a loan form.",
+        "Vậy em hãy xin giảng viên mẫu đơn mượn thiết bị."
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Interpreting Ancient Objects",
+    "category": "toefl-listening",
+    "section": "Practice Test 2",
+    "level": "C1",
+    "lines": [
+      [
+        "An object rarely tells us much in isolation.",
+        "Một hiện vật đứng riêng lẻ thường không cho ta biết nhiều điều."
+      ],
+      [
+        "Its location can be just as revealing as its appearance.",
+        "Vị trí của nó có thể tiết lộ nhiều thông tin ngang với hình dáng bên ngoài."
+      ],
+      [
+        "A tool found near a hearth might suggest a domestic use.",
+        "Một công cụ tìm thấy cạnh bếp lửa có thể từng được dùng trong sinh hoạt gia đình."
+      ],
+      [
+        "Without that context, the same interpretation becomes considerably less convincing.",
+        "Thiếu bối cảnh ấy, cách diễn giải tương tự sẽ kém thuyết phục hơn hẳn."
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Making an Appointment",
+    "category": "medical-english-oet",
+    "section": "Section 1",
+    "level": "B1",
+    "lines": [
+      [
+        "I would like to book an appointment.",
+        "Tôi muốn đặt lịch khám."
+      ],
+      [
+        "Is Thursday morning convenient for you?",
+        "Sáng thứ Năm có thuận tiện cho bạn không?"
+      ],
+      [
+        "Could I come in the afternoon instead?",
+        "Tôi có thể đến vào buổi chiều được không?"
+      ],
+      [
+        "We have an opening at half past three.",
+        "Chúng tôi còn một khung giờ trống lúc ba giờ rưỡi."
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "title": "A Quiet Consultation",
+    "category": "medical-english-oet",
+    "section": "Section 1",
+    "level": "B2",
+    "lines": [
+      [
+        "Would you prefer to speak in a private room?",
+        "Bà có muốn nói chuyện trong phòng riêng không?"
+      ],
+      [
+        "I would like my daughter to join us.",
+        "Tôi muốn con gái mình cùng tham gia."
+      ],
+      [
+        "We can arrange for an interpreter as well.",
+        "Chúng tôi cũng có thể sắp xếp phiên dịch viên."
+      ],
+      [
+        "Please let us know which language you prefer.",
+        "Xin cho chúng tôi biết bà muốn dùng ngôn ngữ nào."
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Short and Long I",
+    "category": "english-pronunciation",
+    "section": "Vowels",
+    "level": "A1",
+    "lines": [
+      [
+        "The ship is big.",
+        "Con tàu rất lớn."
+      ],
+      [
+        "The sheep is white.",
+        "Con cừu màu trắng."
+      ],
+      [
+        "Please sit here.",
+        "Mời bạn ngồi đây."
+      ],
+      [
+        "This seat is free.",
+        "Ghế này còn trống."
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Light and Right",
+    "category": "english-pronunciation",
+    "section": "Consonants",
+    "level": "A1",
+    "lines": [
+      [
+        "Turn on the light.",
+        "Bật đèn lên."
+      ],
+      [
+        "Turn right here.",
+        "Rẽ phải ở đây."
+      ],
+      [
+        "The road is long.",
+        "Con đường dài."
+      ],
+      [
+        "I like rice.",
+        "Tôi thích cơm."
+      ]
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Phone Numbers",
+    "category": "numbers",
+    "section": "Phone numbers",
+    "level": "A1",
+    "lines": [
+      [
+        "4052",
+        "Bốn, không, năm, hai.",
+        "Four, zero, five, two."
+      ],
+      [
+        "7186",
+        "Bảy, một, tám, sáu.",
+        "Seven, one, eight, six."
+      ],
+      [
+        "90235",
+        "Chín, không, hai, ba, năm.",
+        "Nine, zero, two, three, five."
+      ],
+      [
+        "638147",
+        "Sáu, ba, tám, một, bốn, bảy.",
+        "Six, three, eight, one, four, seven."
+      ]
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Numbers in the Classroom",
+    "category": "numbers",
+    "section": "Numbers",
+    "level": "A1",
+    "lines": [
+      [
+        "There are twelve chairs.",
+        "Có mười hai chiếc ghế."
+      ],
+      [
+        "We need fifteen books.",
+        "Chúng ta cần mười lăm cuốn sách."
+      ],
+      [
+        "I have fifty cards.",
+        "Tôi có năm mươi tấm thẻ."
+      ],
+      [
+        "There are twenty students.",
+        "Có hai mươi học sinh."
+      ]
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Spell Her Name",
+    "category": "spelling-names",
+    "section": "Female Names",
+    "level": "A1",
+    "lines": [
+      [
+        "Emma",
+        "Tên Emma.",
+        "E, M, M, A."
+      ],
+      [
+        "Lucy",
+        "Tên Lucy.",
+        "L, U, C, Y."
+      ],
+      [
+        "Helen",
+        "Tên Helen.",
+        "H, E, L, E, N."
+      ],
+      [
+        "Daisy",
+        "Tên Daisy.",
+        "D, A, I, S, Y."
+      ]
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Spell His Name",
+    "category": "spelling-names",
+    "section": "Male Names",
+    "level": "A1",
+    "lines": [
+      [
+        "Jack",
+        "Tên Jack.",
+        "J, A, C, K."
+      ],
+      [
+        "Eric",
+        "Tên Eric.",
+        "E, R, I, C."
+      ],
+      [
+        "Harry",
+        "Tên Harry.",
+        "H, A, R, R, Y."
+      ],
+      [
+        "Simon",
+        "Tên Simon.",
+        "S, I, M, O, N."
+      ]
+    ]
+  }
+]
