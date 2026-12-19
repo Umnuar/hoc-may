@@ -12,23 +12,28 @@ export function gradeLocal(text: string, suggestion: string): Grade {
       .trim();
   const a = clean(text),
     b = clean(suggestion);
-  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i++) {
-    const prev = row;
-    row = [i];
-    for (let j = 1; j <= b.length; j++)
-      row.push(
-        Math.min(
-          prev[j] + 1,
-          row[j - 1] + 1,
-          prev[j - 1] + Number(a[i - 1] !== b[j - 1]),
-        ),
-      );
-  }
   const passed = a === b;
+  let distance = 0;
   const improvements: string[] = [];
   if (!passed) {
-    const missing = b.split(" ").filter((w) => !a.split(" ").includes(w));
+    // Keep one edit-distance row. The diagonal still belongs to the previous row.
+    const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      let diagonal = row[0];
+      row[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const above = row[j];
+        row[j] = Math.min(
+          above + 1,
+          row[j - 1] + 1,
+          diagonal + Number(a[i - 1] !== b[j - 1]),
+        );
+        diagonal = above;
+      }
+    }
+    distance = row[b.length];
+    const words = new Set(a.split(" "));
+    const missing = b.split(" ").filter((w) => !words.has(w));
     improvements.push(
       missing.length
         ? "Đối chiếu các từ trong mẫu: " + missing.join(", ")
@@ -42,7 +47,7 @@ export function gradeLocal(text: string, suggestion: string): Grade {
   return {
     suggestion,
     passed,
-    accuracy: 100 * (1 - row[b.length] / Math.max(1, a.length, b.length)),
+    accuracy: 100 * (1 - distance / Math.max(1, a.length, b.length)),
     improvements,
     comment: passed
       ? "Bạn đã khớp nội dung mẫu!"

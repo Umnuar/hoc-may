@@ -15,9 +15,24 @@ export function write(
   const day = new Date().toLocaleDateString("sv-SE", {
     timeZone: "Asia/Ho_Chi_Minh",
   });
-  const p: Profile & { date: string } = JSON.parse(
-    localStorage.getItem(key) ?? "null",
-  ) ?? { mode: "Mẫu", attempts: {}, days: [], saved: [], points: 0 };
+  let p: Profile & { date: string };
+  try {
+    p = JSON.parse(localStorage.getItem(key) ?? "null") ?? {
+      mode: "Mẫu",
+      attempts: {},
+      days: [],
+      saved: [],
+      points: 0,
+    };
+  } catch {
+    return Response.json(
+      {
+        error:
+          "Không đọc được tiến độ Writing trên thiết bị này. Hãy kiểm tra quyền lưu trữ của trình duyệt.",
+      },
+      { status: 503 },
+    );
+  }
   if (p.date !== day) {
     p.date = day;
     p.credits = 60;
@@ -64,6 +79,18 @@ export function write(
       }
     }
   }
-  localStorage.setItem(key, JSON.stringify(p));
+  if (url !== "/me") {
+    try {
+      localStorage.setItem(key, JSON.stringify(p));
+    } catch {
+      return Response.json(
+        {
+          error:
+            "Chưa lưu được bài. Hãy giữ trang này mở và kiểm tra dung lượng lưu trữ.",
+        },
+        { status: 507 },
+      );
+    }
+  }
   return Response.json(p);
 }

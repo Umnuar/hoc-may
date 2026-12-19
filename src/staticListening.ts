@@ -1,9 +1,8 @@
 import source from "../dictation-data.json";
 import times from "../dictation-timing.json";
-import ipa from "../dictation-ipa.json";
 import { compare, makeCatalog, type Source } from "./listenModel";
 const lessons = source as Source[];
-export function listen(
+export async function listen(
   url: string,
   body: { text?: string; skip?: boolean; full?: boolean },
 ) {
@@ -11,6 +10,7 @@ export function listen(
   const [, , , id, part] = u.pathname.split("/");
   if (id === "catalog") return Response.json(makeCatalog(lessons, times));
   if (id === "ipa") {
+    const { default: ipa } = await import("../dictation-ipa.json");
     const word = (u.searchParams.get("word") ?? "")
       .toLowerCase()
       .replace(/[’‘]/g, "'")

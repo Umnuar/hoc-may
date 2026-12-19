@@ -15,6 +15,9 @@ test("English-only home, writing navigation and free writing drafts", async (t) 
   window.HTMLDialogElement.prototype.showModal = function () {
     this.open = true;
   };
+  window.HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+  };
   window.HTMLElement.prototype.scrollTo = window.scrollTo = () => {};
   const mount = async () => {
     const root = createRoot(document.body.firstChild);
@@ -54,6 +57,7 @@ test("English-only home, writing navigation and free writing drafts", async (t) 
     /scarf/,
   );
   await click('dialog button[aria-label="Đóng"]');
+  assert.equal(document.querySelector("dialog"), null);
   await click(".tile:nth-child(3)");
   assert.equal(
     document.querySelector(".pwKind").getAttribute("href"),
@@ -101,4 +105,67 @@ test("writing samples and targeted feedback", () => {
   assert.equal(r.notes.length, 2);
   assert.ok(r.ideas[0].missing.includes("cat"));
   assert.ok(r.notes[1].messages.some((m) => m.msg.includes("V-ing")));
+});
+
+import { gradeLocal } from "./src/gradeLocal.ts";
+import { write } from "./src/staticWriting.ts";
+import { listen } from "./src/staticListening.ts";
+
+test("local writing keeps normalized matches and edit scores", () => {
+  assert.equal(gradeLocal("I'm happy!", "I am happy.").accuracy, 100);
+  for (const [input, sample, distance] of [
+    ["book", "look", 1],
+    ["book", "books", 1],
+    ["books", "book", 1],
+    ["kitten", "sitting", 3],
+    ["", "word", 4],
+  ]) {
+    const result = gradeLocal(input, sample);
+    assert.equal(result.passed, false);
+    assert.equal(
+      result.accuracy,
+      100 * (1 - distance / Math.max(input.length, sample.length)),
+    );
+  }
+});
+
+test("Pages reads Writing progress without writing and reports storage failures", () => {
+  const original = globalThis.localStorage;
+  let writes = 0;
+  try {
+    globalThis.localStorage = {
+      getItem: () => null,
+      setItem: () => {
+        writes++;
+        throw new Error("Full");
+      },
+    };
+    assert.equal(write("/me", {}).status, 200);
+    assert.equal(writes, 0);
+    assert.equal(write("/vocab/saved", { term: "scarf" }).status, 507);
+    assert.equal(writes, 1);
+    globalThis.localStorage.getItem = () => "{";
+    assert.equal(write("/me", {}).status, 503);
+    assert.equal(writes, 1);
+  } finally {
+    globalThis.localStorage = original;
+  }
+});
+
+test("Pages loads IPA separately and still checks dictation", async () => {
+  const original = globalThis.location;
+  try {
+    globalThis.location = new URL("https://example.org/hoc-may/");
+    const catalog = await (await listen("/api/dictation/catalog", {})).json();
+    const base = "/api/dictation/" + catalog[0].id;
+    const lines = await (await listen(base + "/transcript", {})).json();
+    const result = await (
+      await listen(base + "/0/check", { text: lines[0].text })
+    ).json();
+    assert.equal(result.correct, true);
+    const ipa = await (await listen("/api/dictation/ipa?word=the", {})).json();
+    assert.ok(ipa.us || ipa.uk);
+  } finally {
+    globalThis.location = original;
+  }
 });

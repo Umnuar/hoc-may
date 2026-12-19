@@ -1,11 +1,29 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { ArrowUpRight, Moon, Sun } from "lucide-react";
 import { Logo } from "./art";
-import { Dictation } from "./Dictation";
-import { Paragraph } from "./Paragraph";
-import { Writing, type Journal } from "./Writing";
+import type { Journal } from "./Writing";
 import { FullscreenButton } from "./FullscreenButton";
 import { appPath, site } from "./site";
+
+const Dictation = lazy(async () => {
+  const [module] = await Promise.all([
+    import("./Dictation"),
+    import.meta.env?.MODE && import("./dictation.css"),
+    import.meta.env?.MODE && import("./listening.css"),
+  ]);
+  return { default: module.Dictation };
+});
+const Paragraph = lazy(async () => {
+  const [module] = await Promise.all([
+    import("./Paragraph"),
+    import.meta.env?.MODE && import("./writing.css"),
+    import.meta.env?.MODE && import("./paragraph.css"),
+  ]);
+  return { default: module.Paragraph };
+});
+const Writing = lazy(async () => ({
+  default: (await import("./Writing")).Writing,
+}));
 
 const storageKey = "hocmay.v1";
 type Progress = { night?: boolean; journal?: Journal; days: string[] };
@@ -47,6 +65,11 @@ export function App() {
   const active = skills.find(
     (s) => path === s.path || path.startsWith(s.path + "/"),
   );
+  useEffect(() => {
+    document.title = active
+      ? active.name + " · Học Mây"
+      : "Học Mây · Dictation & Writing";
+  }, [active]);
   function update(next: Progress) {
     set(next);
     try {
@@ -62,6 +85,9 @@ export function App() {
   }
   return (
     <>
+      <a className="skip" href="#lesson">
+        Đến nội dung chính
+      </a>
       <header className="appBar">
         <div className="wrap bar">
           <a className="logo" href={site("/")} aria-label="Học Mây">
@@ -93,39 +119,46 @@ export function App() {
           </div>
         </div>
       </header>
-      <main className="wrap">
+      <main className="wrap" id="lesson" tabIndex={-1}>
         {error && <p role="alert">Trình duyệt không thể lưu tiến độ.</p>}
-        {active === skills[0] ? (
-          <Dictation
-            onCorrect={() => record([new Date().toLocaleDateString("sv-SE")])}
-          />
-        ) : active === skills[1] ? (
-          <Paragraph
-            onDays={record}
-            legacy={
-              <Writing
-                journal={data.journal ?? {}}
-                save={(journal) => update({ ...data, journal })}
-              />
-            }
-          />
-        ) : (
-          <section className="start">
-            <h1>Hôm nay bạn muốn luyện gì?</h1>
-            <div className="skills">
-              {skills.map((s) => (
-                <a key={s.path} href={site(s.path)}>
-                  <img src={site("/" + s.image)} alt="" />
-                  <div>
-                    <h2>{s.name}</h2>
-                    <span>{s.text}</span>
-                  </div>
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
+        <Suspense fallback={<p role="status">Đang mở {active?.name}…</p>}>
+          {active === skills[0] ? (
+            <Dictation
+              onCorrect={() => record([new Date().toLocaleDateString("sv-SE")])}
+            />
+          ) : active === skills[1] ? (
+            <Paragraph
+              onDays={record}
+              legacy={
+                <Writing
+                  journal={data.journal ?? {}}
+                  save={(journal) => update({ ...data, journal })}
+                />
+              }
+            />
+          ) : (
+            <section className="start">
+              <h1>Hôm nay bạn muốn luyện gì?</h1>
+              <div className="skills">
+                {skills.map((s) => (
+                  <a key={s.path} href={site(s.path)}>
+                    <img
+                      src={site("/" + s.image)}
+                      width="112"
+                      height="96"
+                      alt=""
+                    />
+                    <div>
+                      <h2>{s.name}</h2>
+                      <span>{s.text}</span>
+                    </div>
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+        </Suspense>
       </main>
     </>
   );

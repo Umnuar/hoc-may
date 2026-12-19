@@ -36,7 +36,10 @@ button {
   justify-content: center;
   gap: 9px;
   font-weight: 600;
-  transition: 0.18s;
+  transition:
+    color 0.18s,
+    background-color 0.18s,
+    border-color 0.18s;
 }
 button:disabled {
   cursor: default;
@@ -73,6 +76,7 @@ main.wrap {
 }
 .bar {
   min-height: 74px;
+  flex-wrap: wrap;
   font-size: 14px;
 }
 .bar a,
@@ -146,6 +150,7 @@ main.wrap {
 }
 .skills img {
   width: 155px;
+  height: auto;
   grid-column: 1/-1;
   justify-self: center;
 }
@@ -291,8 +296,8 @@ dialog h2 {
     gap: 4px;
   }
   .theme {
-    width: 32px;
-    height: 32px;
+    width: 38px;
+    height: 38px;
   }
   .logo svg {
     width: 36px;
@@ -329,5 +334,55 @@ dialog h2 {
 @media (prefers-reduced-motion: reduce) {
   button {
     transition: none;
+  }
+}
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  transform: translateY(-160%);
+  padding: 12px;
+  background: var(--paper);
+  color: var(--purple);
+}
+.skip:focus {
+  transform: none;
+}
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+.loadError {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  background: var(--soft-bg);
+}
+@media (max-width: 370px) {
+  .bar nav a {
+    padding-inline: 6px;
+  }
+  .user {
+    gap: 2px;
+  }
+  .bar {
+    min-height: 60px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    scroll-behavior: auto !important;
   }
 }

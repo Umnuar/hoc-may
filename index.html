@@ -3,6 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Luyện nghe chép chính tả, dịch câu và viết đoạn văn tiếng Anh cùng Học Mây." />
+    <link rel="icon" type="image/svg+xml" href="/may.svg" />
+    <script>
+      try {
+        const night = JSON.parse(localStorage.getItem("hocmay.v1") || "{}").night;
+        document.documentElement.dataset.theme = (night ?? matchMedia("(prefers-color-scheme: dark)").matches) ? "night" : "day";
+      } catch {}
+    </script>
     <title>Học Mây • Dictation &amp; Writing</title>
   </head>
   <body style="margin: 0">

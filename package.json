@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "build:pages": "tsc --noEmit && vite build --base=/hoc-may/ && tsx scripts/pages.ts"
+    "build:pages": "tsc --noEmit && vite build --base=/hoc-may/ --manifest && tsx scripts/pages.ts"
   },
   "keywords": [],
   "author": "",
