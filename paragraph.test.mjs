@@ -214,5 +214,171 @@ test("rendered translation, correction, progress and vocabulary", async (t) => {
   await act(async () => el("aside button").click());
   await act(async () => el(".saveTerm").click());
   await until(".saveTerm:disabled");
+  assert.equal(document.querySelectorAll("dialog[open]").length, 1);
+  await act(async () => root.unmount());
+});
+
+test("draft sync on async start, stale draft pruning, and error recovery in library", async (t) => {
+  const { JSDOM } = await import("jsdom");
+  const { window } = new JSDOM("<main></main>", {
+    url: "http://localhost/writing/1",
+  });
+  const base = await serve(t, createApi({}, ":memory:"));
+  const native = globalThis.fetch;
+  let cookie = "";
+  let failMeOnce = false;
+  Object.assign(globalThis, {
+    window,
+    document: window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  });
+  window.HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  window.HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+  };
+  globalThis.fetch = async (url, init) => {
+    if (failMeOnce && url === "/api/me") {
+      failMeOnce = false;
+      return new Response("Bad Gateway", { status: 502 });
+    }
+    const res = await native(base + url, {
+      ...init,
+      headers: { ...init?.headers, cookie },
+    });
+    const setCookie = res.headers.get("set-cookie");
+    if (setCookie) cookie = setCookie.split(";")[0];
+    return res;
+  };
+  t.after(() => {
+    globalThis.fetch = native;
+    window.close();
+  });
+
+  // Pre-seed a draft for initial attempt & an orphaned draft key for the same exercise
+  window.localStorage.setItem("hocmay.sentence.1.1.0.1", "Dear Elena,");
+  window.localStorage.setItem("hocmay.sentence.1.0.0.0", "stale draft");
+  window.localStorage.setItem("hocmay.sentence.1.2.0.1", "newer draft");
+
+  const { act, createElement } = await import("react");
+  const { createRoot } = await import("react-dom/client");
+  const { Paragraph } = await import("./src/Paragraph.tsx");
+  const root = createRoot(document.querySelector("main"));
+  const el = (s) => document.querySelector(s);
+  async function until(s) {
+    for (let i = 0; i < 50 && !el(s); i++)
+      await act(async () => new Promise((r) => setTimeout(r, 10)));
+    assert.ok(el(s), s);
+  }
+
+  await act(async () => root.render(createElement(Paragraph)));
+  await until("textarea");
+  // Synced draft once attempt became available asynchronously
+  assert.equal(el("textarea").value, "Dear Elena,");
+
+  // Submit and confirm stale draft keys are pruned
+  await act(async () => el(".gold").click());
+  await until(".continueSentence");
+  assert.equal(window.localStorage.getItem("hocmay.sentence.1.0.0.0"), null);
+  assert.equal(window.localStorage.getItem("hocmay.sentence.1.1.0.1"), null);
+  assert.equal(
+    window.localStorage.getItem("hocmay.sentence.1.2.0.1"),
+    "newer draft",
+  );
+  await act(async () => root.unmount());
+
+  // Navigate to Library with a transient non-JSON 502 on /api/me
+  window.history.replaceState(null, "", "/writing/beginner/email");
+  failMeOnce = true;
+  const libRoot = createRoot(document.querySelector("main"));
+  await act(async () => libRoot.render(createElement(Paragraph)));
+  await until('dialog[aria-label="Đã xảy ra lỗi"]');
+  assert.match(el('dialog [role="alert"]').textContent, /sự cố/);
+  await act(async () => el('dialog button[aria-label="Đóng"]').click());
+  // Retry button appears instead of blank page
+  await until(".pwEmpty button");
+  await act(async () => el(".pwEmpty button").click());
+  await until(".exercise");
+  // Chip class is on the <small> badge, matching In Progress state
+  assert.ok(el(".exercise small.chipProgress"));
+  // Pager accessibility labels & aria-current
+  assert.ok(el('.pager button[aria-label="Trang trước"]'));
+  assert.ok(el('.pager button[aria-current="page"]'));
+  // Live search filters immediately and empty state offers filter reset
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      "value",
+    ).set.call(el('input[type="search"]'), "zzzz-no-match");
+    el('input[type="search"]').dispatchEvent(
+      new window.Event("input", { bubbles: true }),
+    );
+  });
+  await until(".pwEmpty button");
+  await act(async () => el(".pwEmpty button").click());
+  await until(".exercise");
+  await act(async () => libRoot.unmount());
+});
+
+test("free Writing handles malformed journal, aria-pressed filters, and Ctrl+Enter submit", async (t) => {
+  const { JSDOM } = await import("jsdom");
+  const { window } = new JSDOM("<main></main>", {
+    url: "http://localhost/writing/free",
+  });
+  Object.assign(globalThis, {
+    window,
+    document: window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  });
+  window.scrollTo = () => {};
+  const nativeRaf = globalThis.requestAnimationFrame;
+  window.requestAnimationFrame = globalThis.requestAnimationFrame = (fn) =>
+    fn();
+  t.after(() => {
+    globalThis.requestAnimationFrame = nativeRaf;
+    window.close();
+  });
+
+  const { act, createElement, useState } = await import("react");
+  const { createRoot } = await import("react-dom/client");
+  const { Writing } = await import("./src/Writing.tsx");
+
+  function Harness() {
+    const [journal, setJournal] = useState({
+      cat: { draft: null, attempts: "invalid" },
+    });
+    return createElement(Writing, { journal, save: setJournal });
+  }
+
+  const root = createRoot(document.querySelector("main"));
+  await act(async () => root.render(createElement(Harness)));
+  assert.equal(
+    document.querySelector('.filters button[aria-pressed="true"]').textContent,
+    "Tất cả",
+  );
+  await act(async () => document.querySelector(".shelf button").click());
+  const ta = document.querySelector("textarea");
+  assert.equal(ta.value, "");
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(
+      window.HTMLTextAreaElement.prototype,
+      "value",
+    ).set.call(ta, "i is happy.");
+    ta.dispatchEvent(new window.Event("input", { bubbles: true }));
+  });
+  await act(async () => {
+    ta.dispatchEvent(
+      new window.KeyboardEvent("keydown", {
+        key: "Enter",
+        ctrlKey: true,
+        bubbles: true,
+      }),
+    );
+  });
+  assert.match(document.querySelector(".report").textContent, /Chủ ngữ I/);
+  // History keeps submitted text accessible while deferring nested Feedback render
+  assert.equal(document.querySelectorAll(".history .report").length, 0);
+  assert.match(document.querySelector(".history").textContent, /i is happy/);
   await act(async () => root.unmount());
 });
