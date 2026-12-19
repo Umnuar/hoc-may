@@ -7,7 +7,6 @@ import times from "../dictation-timing.json";
 const paths = [
   "/writing",
   "/writing/free",
-  "/vocabulary",
   "/exercises",
   ...catalog.map((e) => "/writing/" + e.id),
   ...levels.flatMap((l) =>

@@ -1,31 +1,17 @@
-# Học Mây
+# Học Mây · Dictation & Writing
 
-[Mở Học Mây](https://umnuar.github.io/hoc-may/) · [Mục lục tài liệu](docs/README.md)
+Hai phần luyện tiếng Anh tại [Học Mây](https://umnuar.github.io/hoc-may/).
 
-Dùng Node.js 24 trở lên. Chạy `npm ci` lần đầu, rồi `npm run dev`. Chạy `npm test` để kiểm tra và `npm run build` để tạo thư mục dist cho hosting tĩnh ở đường dẫn gốc.
+- **Dictation** mở kho bài nghe ở /exercises.
+- **Writing** mở bài dịch từng câu ở /writing, có mục Từ đã lưu và viết cả đoạn ở /writing/free.
 
-Xem lộ trình phát triển, hiện trạng tính năng, lưu trữ, các hạng mục đang thực hiện và đề xuất tương lai tại [docs/ROADMAP.md](docs/ROADMAP.md).
-
-## Mở rộng nội dung
-
-- Thêm bài trong src/content.ts theo mẫu lesson. Mỗi bài có một câu hỏi. Đáp án đánh số từ 0. Giữ mã bài duy nhất và ổn định vì tiến độ và dấu trang gắn với mã này.
-- Thứ tự danh sách quyết định bài tiếp theo. Trước khi xuất bản, đối chiếu nội dung và thứ tự với bộ sách đang dùng.
-- Khi thêm khối lớp, truyền grade vào hàm lesson, thay hằng grade trong src/App.tsx bằng lựa chọn của người học và lọc theo lớp. Dùng mã bài riêng cho mỗi lớp.
-- Khi mở rộng ngân hàng câu hỏi, tách câu hỏi thành danh sách có mã riêng và quy định lại tiêu chí hoàn thành. Hiện trả lời đúng một câu là hoàn thành bài.
-- Dữ liệu hocmay.v1 trong localStorage gồm done, saved và days. Xóa dữ liệu trang sẽ mất tiến độ. Khi thêm tài khoản, cần chuyển dữ liệu cũ vào hồ sơ và đồng bộ theo người dùng.
-
-
-## Luyện tập và giao diện
-
-Mỗi bài có một câu trắc nghiệm trong src/content.ts và có thể thêm câu tự nhập theo mã bài trong src/review.ts. Mục Luyện tập dùng cả hai loại. Điểm kiểm tra và tự đánh giá thẻ tách riêng khỏi tiến độ hoàn thành bài. Câu sai trong bài học được giữ để ôn riêng dù đã thử lại ngay. Trả lời đúng khi luyện tập sẽ xóa câu đó khỏi sổ.
-
-Dữ liệu hocmay.v1 có thêm review (wrong và cards) và night. Nếu chưa chọn giao diện, ứng dụng dùng tùy chọn của hệ điều hành. Lịch thẻ dùng ngày địa phương. Các khoảng ôn mặc định là 1, 3, 7 và 14 ngày, có thể điều chỉnh trong src/review.ts và src/Practice.tsx.
+Dùng Node.js 24 trở lên. Chạy npm ci, npm run dev để phát triển và npm test để kiểm thử. Xem [hướng dẫn triển khai GitHub Pages](docs/DEPLOYMENT.md).
 
 ## Paragraph Writing
 
 Dùng Node.js 24 trở lên. Chạy `npm run dev` rồi vào /writing. Bản dựng thử chạy bằng `npm run build` và `npm run preview`. Cả hai lệnh chạy máy chủ đều gắn API trong vite.config.ts. Chỉ sao chép dist lên hosting tĩnh sẽ thiếu API. Giữ máy chủ này trên máy cá nhân. Trước khi mở công khai cần có đăng nhập, giới hạn sử dụng theo tài khoản và máy chủ triển khai riêng.
 
-- /writing/free giữ luồng viết cả đoạn và bản nháp trong localStorage. /writing/beginner/email mở danh sách. /writing/1 mở bài số 1. /vocabulary mở từ đã lưu.
+- /writing/free giữ luồng viết cả đoạn và bản nháp trong localStorage. /writing/beginner/email mở danh sách. /writing/1 mở bài số 1. Mở Từ đã lưu ngay trong Writing.
 - src/catalog.ts chứa 24 bài mẫu cho 18 tổ hợp. Đặt ID mới cố định khi thêm bài, dùng mỗi cặp câu Việt và Anh làm một bước. Mỗi từ cần xuất hiện trong ví dụ. Không đổi thứ tự câu trong bài đang được học nếu chưa chuyển đổi dữ liệu.
 - server.ts lưu hồ sơ trong SQLite tại thư mục người dùng (~/.hocmay-writing.sqlite). Cookie mayid nối trình duyệt với hồ sơ ẩn danh. Mất cookie sẽ mất liên kết với hồ sơ cũ. Các lần nộp của lượt hiện tại được giữ đến khi làm lại bài. Không dùng cơ chế này cho giao dịch thật.
 - Mỗi ngày theo giờ Việt Nam có 60 credit thử nghiệm. Chấm thành công tốn một lượt kể cả khi chưa đạt. Sau hai lần chưa đạt cùng một câu có thể mở gợi ý. Mỗi câu đạt cộng 5 điểm và ghi ngày học. Hoàn thành cộng thêm 10 điểm. Bright Mind ghi nhận một câu đạt trong ngày.

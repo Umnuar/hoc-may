@@ -1,22 +1,3 @@
-.writingBar {
-  position: sticky;
-  top: 0;
-  z-index: 4;
-  background: #ffdc70;
-  color: #30273a;
-}
-.writingBar nav {
-  color: inherit;
-}
-[data-theme="day"] .writingBar .active {
-  background: #fff8df;
-  color: #382855;
-}
-[data-theme="night"] .writingBar {
-  background: #352f43;
-  border-bottom: 2px solid #f2c65e;
-  color: #ffe395;
-}
 .pw,
 .pwModal {
   --rose: #bd2b68;
@@ -490,12 +471,12 @@
   .crumbs div {
     flex: 0 0 100%;
   }
-  .crumbs > a:nth-last-child(-n + 2) {
+  .crumbs > :is(a, button):nth-last-child(-n + 2) {
     flex: 1;
     justify-content: center;
     border-top: 1px solid var(--line);
   }
-  .pw .crumbs > a {
+  .pw .crumbs > :is(a, button) {
     min-width: 44px;
     justify-content: center;
     min-height: 44px;
@@ -536,12 +517,6 @@
   }
   .pwModal {
     padding: 14px;
-  }
-  .writingBar {
-    position: static;
-  }
-  .writingBar nav {
-    background: #ffdc70;
   }
 }
 .workbench textarea:read-only {

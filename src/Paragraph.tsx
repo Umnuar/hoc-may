@@ -1,4 +1,4 @@
-import { site,appPath,apiFetch } from "./site";
+import { site, appPath, apiFetch } from "./site";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Sprout,
@@ -130,7 +130,7 @@ function Picker() {
           <button
             key={i}
             aria-pressed={level === i}
-            className={"paper tile " + ["english", "physics", "math"][i]}
+            className={"paper tile " + ["level-a", "level-b", "level-c"][i]}
             onClick={() => set(i)}
           >
             <i>
@@ -736,8 +736,8 @@ export function Paragraph({
   const [user, set] = useState<Profile>();
   const [busy, wait] = useState(false),
     [error, fail] = useState("");
-  const [, root, part, kind] = appPath().split("/");
-  const vocab = root === "vocabulary";
+  const [, , part, kind] = appPath().split("/");
+  const [vocab, showSaved] = useState(false);
   const old = part === "free";
   const e = catalog.find((x) => x.id === Number(part));
   const l = e?.level ?? levels.findIndex((x) => x.toLowerCase() === part);
@@ -771,7 +771,7 @@ export function Paragraph({
     }
   };
   useEffect(() => {
-    if (!old && (vocab || l >= 0)) void act("/me");
+    if (!old && l >= 0) void act("/me");
   }, []);
   const terms = [
     ...new Map(
@@ -790,24 +790,33 @@ export function Paragraph({
         )}
         <div />
         <a href={site("/writing/free")}>Viết cả đoạn</a>
-        <a href={site("/vocabulary")}>
-          <Bookmark size={15} />
-          Vocabulary
-        </a>
+        {!old && (
+          <button
+            type="button"
+            onClick={() => {
+              showSaved(true);
+              if (!user) void act("/me");
+            }}
+          >
+            <Bookmark size={15} /> Từ đã lưu
+          </button>
+        )}
       </div>
-      {old ? (
-        legacy
-      ) : vocab ? (
-        <>
-          <h2>Vocabulary</h2>
-          {user && (
+      {vocab && user && !busy && !error && (
+        <Modal title="Từ đã lưu" close={() => showSaved(false)}>
+          {user.saved.length ? (
             <Dictionary
               terms={terms.filter((v) => user.saved.includes(v.term))}
               user={user}
               act={act}
             />
+          ) : (
+            <p>Chưa có từ nào được lưu.</p>
           )}
-        </>
+        </Modal>
+      )}
+      {old ? (
+        legacy
       ) : l >= 0 && k >= 0 ? (
         user &&
         (e ? (

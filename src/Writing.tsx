@@ -111,7 +111,7 @@ export function Writing({ journal, save }: Props) {
                 key={p.id}
                 className={
                   "paper " +
-                  { A2: "english", B1: "physics", B2: "math" }[p.level]
+                  { A2: "level-a", B1: "level-b", B2: "level-c" }[p.level]
                 }
                 onClick={() => open(p)}
               >
