@@ -11,7 +11,7 @@
       "id": "physics-sbt",
       "title": "Sách bài tập Vật lí 10 – Kết nối tri thức với cuộc sống",
       "kind": "sbt",
-      "url": "https://vietjack.com/sbt-vat-li-10-kn/index.jsp"
+      "url": "https://taphuan.nxbgd.vn/tap-huan/doc-sach/vbt-vat-li-10-bai-mau.4733789535"
     },
     {
       "id": "physics-cd",
@@ -178,7 +178,7 @@
     },
     {
       "id": "physics-sbt-6",
-      "title": "Chuyển động tròn đều",
+      "title": "Chuyển động tròn",
       "bookId": "physics-sbt",
       "locator": "Chương 6",
       "skills": [
@@ -4146,8 +4146,8 @@
     {
       "id": "physics-sbt-c1",
       "unitId": "physics-sbt-1",
-      "title": "Ôn tập chương 1 – Mở đầu",
-      "summary": "Bài tập củng cố quy tắc an toàn, sai số phép đo và cách ghi kết quả đo theo SGK, SBT Vật lí 10 KNTT.",
+      "title": "Ôn tập chương I – Mở đầu (Học Mây bổ sung)",
+      "summary": "Bài ôn tập do Học Mây bổ sung (không phải mục chính thức trong SBT bản in; Mục lục SBT Chương I chỉ có Bài 1 và không có «Bài tập cuối chương I»), củng cố quy tắc an toàn, sai số phép đo và cách ghi kết quả đo theo SGK Vật lí 10 KNTT (Bài 2–3).",
       "example": "Ví dụ: đo 30,0 cm và 30,4 cm, bỏ qua sai số dụng cụ. Trung bình là 30,2 cm và sai số tuyệt đối trung bình là 0,2 cm.",
       "questions": [
         {
@@ -4187,11 +4187,11 @@
       "sources": [
         {
           "bookId": "physics-sbt",
-          "locator": "Chương 1"
+          "locator": "Chương I (Học Mây bổ sung — không có mục Bài tập cuối chương I trong SBT)"
         },
         {
           "bookId": "physics-sgk",
-          "locator": "Bài 1–3"
+          "locator": "Bài 2–3"
         }
       ],
       "status": "draft"
@@ -4199,7 +4199,7 @@
     {
       "id": "physics-sbt-c2",
       "unitId": "physics-sbt-2",
-      "title": "Ôn tập chương 2 – Động học",
+      "title": "Bài tập cuối chương II – Động học",
       "summary": "Bài tập tổng hợp: quãng đường – độ dịch chuyển, đồ thị d–t, chuyển động biến đổi đều, rơi tự do, ném ngang.",
       "example": "Ví dụ: ô tô đi 60 km đầu với 60 km/h, 60 km sau với 30 km/h → tốc độ trung bình 40 km/h.",
       "questions": [
@@ -4240,7 +4240,7 @@
       "sources": [
         {
           "bookId": "physics-sbt",
-          "locator": "Chương 2"
+          "locator": "Bài tập cuối chương II"
         },
         {
           "bookId": "physics-sgk",
@@ -4252,7 +4252,7 @@
     {
       "id": "physics-sbt-c3",
       "unitId": "physics-sbt-3",
-      "title": "Ôn tập chương 3 – Động lực học",
+      "title": "Bài tập cuối chương III – Động lực học",
       "summary": "Bài tập tổng hợp: sơ đồ lực, các định luật Newton, ma sát, moment lực, cân bằng vật rắn.",
       "example": "Ví dụ: kéo thùng 50 kg bằng lực ngang 250 N, ma sát 100 N → a = 150/50 = 3 m/s².",
       "questions": [
@@ -4293,7 +4293,7 @@
       "sources": [
         {
           "bookId": "physics-sbt",
-          "locator": "Chương 3"
+          "locator": "Bài tập cuối chương III"
         },
         {
           "bookId": "physics-sgk",
@@ -4305,7 +4305,7 @@
     {
       "id": "physics-sbt-c4",
       "unitId": "physics-sbt-4",
-      "title": "Ôn tập chương 4 – Năng lượng, công, công suất",
+      "title": "Bài tập cuối chương IV – Năng lượng, công, công suất",
       "summary": "Bài tập tổng hợp: công, công suất, động – thế năng, bảo toàn cơ năng, hiệu suất.",
       "example": "Ví dụ: máy hiệu suất 80% tiêu thụ 2 500 J → công có ích 2 000 J.",
       "questions": [
@@ -4346,7 +4346,7 @@
       "sources": [
         {
           "bookId": "physics-sbt",
-          "locator": "Chương 4"
+          "locator": "Bài tập cuối chương IV"
         },
         {
           "bookId": "physics-sgk",
@@ -4358,7 +4358,7 @@
     {
       "id": "physics-sbt-c5",
       "unitId": "physics-sbt-5",
-      "title": "Ôn tập chương 5 – Động lượng",
+      "title": "Bài tập cuối chương V – Động lượng",
       "summary": "Bài tập tổng hợp: động lượng, xung lượng lực, va chạm và bảo toàn động lượng.",
       "example": "Ví dụ: bi 0,1 kg tới với tốc độ 2 m/s rồi bật ngược với tốc độ 1 m/s. Chọn chiều bật ra là dương, Δp = 0,1·(1 + 2) = 0,3 kg·m/s.",
       "questions": [
@@ -4399,7 +4399,7 @@
       "sources": [
         {
           "bookId": "physics-sbt",
-          "locator": "Chương 5"
+          "locator": "Bài tập cuối chương V"
         },
         {
           "bookId": "physics-sgk",
@@ -4411,7 +4411,7 @@
     {
       "id": "physics-sbt-c6",
       "unitId": "physics-sbt-6",
-      "title": "Ôn tập chương 6 – Chuyển động tròn đều",
+      "title": "Bài tập cuối chương VI – Chuyển động tròn",
       "summary": "Bài tập tổng hợp: chu kì – tần số – tốc độ góc, tốc độ dài, gia tốc và lực hướng tâm.",
       "example": "Ví dụ: guồng quay 1 800 vòng/phút → f = 30 Hz, ω = 60π rad/s.",
       "questions": [
@@ -4452,7 +4452,7 @@
       "sources": [
         {
           "bookId": "physics-sbt",
-          "locator": "Chương 6"
+          "locator": "Bài tập cuối chương VI"
         },
         {
           "bookId": "physics-sgk",
@@ -4464,7 +4464,7 @@
     {
       "id": "physics-sbt-c7",
       "unitId": "physics-sbt-7",
-      "title": "Ôn tập chương 7 – Biến dạng vật rắn, áp suất chất lỏng",
+      "title": "Bài tập cuối chương VII – Biến dạng vật rắn, áp suất chất lỏng",
       "summary": "Bài tập tổng hợp: định luật Húc, khối lượng riêng, áp suất và áp suất chất lỏng.",
       "example": "Ví dụ: lò xo 25 cm khi treo vật 0,5 kg dài 29 cm (k = 125 N/m, g = 10 m/s²).",
       "questions": [
@@ -4505,7 +4505,7 @@
       "sources": [
         {
           "bookId": "physics-sbt",
-          "locator": "Chương 7"
+          "locator": "Bài tập cuối chương VII"
         },
         {
           "bookId": "physics-sgk",
@@ -8150,13 +8150,13 @@
   ],
   "gaps": [
     "SGK Vật lí 10 (ISBN 978-604-0-31092-7, tr. 120) và Chuyên đề học tập Vật lí 10 (ISBN 978-604-0-31093-4) đã đối chiếu mục lục, trang bản quyền và ISBN trên bản số NXBGDVN tái bản lần thứ tư (2026), xác nhận đúng tên Bài 31 là \"Động học của chuyển động tròn đều\" (chưa đối chiếu toàn văn từng trang). Riêng SBT (Bài tập Vật lí 10) mới có bài mẫu trên cổng tập huấn, chưa đối chiếu bản in đầy đủ, ISBN và trang bản quyền.",
-    "Bảy bài ôn SBT tự soạn theo chương. Chưa xác nhận số bài tập in, nhất là phạm vi chương 1 và 5.",
+    "Sáu bài physics-sbt-c2..c7 là câu tự soạn gắn với 6 mục Bài tập cuối chương II–VII (tr. 22, 40, 52, 57, 62, 67 trên Mục lục NXBGDVN); bài physics-sbt-c1 (ôn SGK Bài 2–3) được giữ lại dưới nhãn Học Mây bổ sung vì SBT Chương I chỉ có Bài 1 và không có mục Bài tập cuối chương I.",
     "Kĩ năng được chọn lọc. Các bài đang chờ giáo viên thẩm định.",
     "Bản thảo mở rộng SGK Vật lí 10 Kết nối tri thức đang ở trạng thái draft, chờ giáo viên thẩm định sư phạm trước khi duyệt checked.",
     "Số liệu cấu trúc mục lục được đối chiếu qua bản điện tử Tái bản lần thứ tư (2026) trên taphuan.nxbgd.vn (ISBN 978-604-0-31092-7) và các mục lục công khai; một số bản in đời cũ có thể khác nhỏ về số trang phân bổ.",
     "Đã đối chiếu trực tiếp Mục lục chính thức (tr. 3–4) trong bản mẫu Tái bản lần thứ tư của cuốn Bài tập Vật lí 10 – Kết nối tri thức với cuộc sống trên cổng NXBGDVN (taphuan.nxbgd.vn/tap-huan/doc-sach/vbt-vat-li-10-bai-mau.4733789535) cùng hai mục lục VietJack và Lời Giải Hay; tuy nhiên bản mẫu chỉ gồm 9 trang đầu nên chưa xác minh trang lưu chiểu/ISBN và toàn văn bản in từ Bài 5 đến Bài 34.",
-    "Bảy bài thực hành/an toàn/ví dụ mẫu của SGK (Bài 2, 3, 6, 11, 20, 22, 30) và mục Bài tập cuối chương I đã được xác nhận trực tiếp từ Mục lục NXBGDVN (tr. 3–4) là không có mục riêng trong SBT nên không tạo bài lẻ ở tệp này; Chương VI trên Mục lục SBT in là «Chuyển động tròn» nhưng tệp giữ nguyên tiêu đề unit «Chuyển động tròn đều» để khớp src/curriculum/physics.json khi hợp nhất.",
-    "Toàn bộ 27 bài mở rộng (168 câu) mang ID physics-sbt-extra-* và giữ trạng thái draft, chờ giáo viên Vật lí thẩm định sư phạm độc lập trước khi hợp nhất hoặc chuyển sang checked.",
+    "Bảy bài thực hành/an toàn/ví dụ mẫu của SGK (Bài 2, 3, 6, 11, 20, 22, 30) và mục Bài tập cuối chương I đã được xác nhận trực tiếp từ Mục lục NXBGDVN (tr. 3–4) là không có mục riêng trong SBT; Chương VI (physics-sbt-6) đã đồng bộ đúng tên bản in «Chuyển động tròn» trong cả src/curriculum/physics.json và curriculum-parts/physics-sbt.json.",
+    "Toàn bộ 27 bài mở rộng (168 câu) mang ID physics-sbt-extra-* giữ trạng thái draft, chờ giáo viên Vật lí thẩm định sư phạm độc lập trước khi chuyển sang checked.",
     "Toàn bộ 80 câu hỏi bổ sung trong tệp này là bản draft tự soạn mới, chưa qua thẩm định sư phạm của giáo viên và chưa nhập vào src/curriculum/physics.json.",
     "Cần rà soát lại các chú thích bản in 2026 về địa danh hành chính mới ở Bài 8 và Bài 10 (Bình Thuận → Lâm Đồng, Ninh Thuận → Khánh Hoà, Bến Tre → Vĩnh Long) khi bổ sung câu hỏi địa phương hóa ở các lần sau.",
     "Số trang cụ thể và toàn văn câu hỏi trong bản in Chuyên đề học tập Vật lí 10 chưa được kiểm tra trực tiếp từng trang; chỉ đối chiếu mục lục NXBGDVN qua docs/sources/audit-grade10.md và các mục lục thứ cấp.",
