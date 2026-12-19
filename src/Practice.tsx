@@ -96,18 +96,13 @@ export function Practice({ items, review, save }: Props) {
         <div className="coach">
           <img src={site("/may.svg")} alt="Mèo Mây" />
           <div>
-            <strong>Mây gợi ý</strong>
-            <p>
+            <strong>
               {wrong.length
-                ? "Cùng sửa " +
-                  wrong.length +
-                  " câu sai trước khi học tiếp nhé!"
+                ? "Ôn lại " + wrong.length + " câu sai"
                 : due.length
-                  ? "Có " +
-                    due.length +
-                    " thẻ mới hoặc đến hạn. Thử nhớ đáp án trước khi lật thẻ nhé!"
-                  : "Bạn đã ôn hết thẻ hôm nay. Thử một bài kiểm tra nhé!"}
-            </p>
+                  ? "Ôn thẻ hôm nay"
+                  : "Thử một bài kiểm tra"}
+            </strong>
           </div>
         </div>
         <div className="modes">
@@ -129,14 +124,10 @@ export function Practice({ items, review, save }: Props) {
                 <span>
                   {
                     [
-                      due.length
-                        ? due.length + " thẻ mới hoặc đến hạn"
-                        : "Ôn lại toàn bộ thẻ",
-                      written.length + " câu tự nhập · Giải thích ngay",
-                      list.length + " câu ngẫu nhiên · Chấm cuối bài",
-                      wrong.length
-                        ? wrong.length + " câu cần sửa"
-                        : "Chưa có câu sai",
+                      due.length ? due.length + " thẻ" : "Tất cả",
+                      written.length + " câu",
+                      list.length + " câu",
+                      wrong.length ? wrong.length + " câu" : "Trống",
                     ][i]
                   }
                 </span>
@@ -144,7 +135,6 @@ export function Practice({ items, review, save }: Props) {
             );
           })}
         </div>
-        <h2>Luyện theo bài</h2>
       </>
     );
   return (
@@ -177,23 +167,24 @@ export function Practice({ items, review, save }: Props) {
           )}
           {!cards &&
             deck.map((item, i) => (
-              <div className="result" key={item.id}>
-                <b>
-                  {check(item, answers[i]) ? "✓" : "✗"} {item.question}
-                </b>
+              <details className="result" key={item.id}>
+                <summary>
+                  <b>
+                    {check(item, answers[i]) ? "✓" : "✗"} {item.question}
+                  </b>
+                </summary>
                 <p>
                   Bạn chọn “{answers[i]}” · Đáp án đúng “{item.solution}”
                 </p>
                 {item.reason}
-              </div>
+              </details>
             ))}
         </>
       ) : (
         <>
           <progress value={index + 1} max={deck.length} />
           <small>
-            {index + 1}/{deck.length} · {subjects[q.lesson.subject]} ·{" "}
-            {q.lesson.title}
+            {index + 1}/{deck.length} · {subjects[q.lesson.subject]}
           </small>
           {cards ? (
             <>
@@ -264,8 +255,11 @@ export function Practice({ items, review, save }: Props) {
                         ? "Chính xác!"
                         : "Đáp án đúng là " + q.solution + "."}
                     </b>{" "}
-                    {q.reason}
                   </p>
+                  <details>
+                    <summary>Lời giải</summary>
+                    {q.reason}
+                  </details>
                   <button className="primary" onClick={() => next(value)}>
                     {index + 1 === deck.length
                       ? "Xem kết quả"

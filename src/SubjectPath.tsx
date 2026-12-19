@@ -112,34 +112,13 @@ export function SubjectPath({
         </div>
       )}
       {grade === 10 && page === 1 && (
-        <BookStudy key={filter} subject={filter} data={data} update={update} />
+        <BookStudy
+          key={filter + window.location.hash}
+          subject={filter}
+          data={data}
+          update={update}
+        />
       )}
-      <div className="filters">
-        {page === 5 && (
-          <div>
-            {["", ...keys].map((k) => (
-              <button
-                key={k}
-                className={filter === k ? "active" : ""}
-                onClick={() => select({ page, filter: k })}
-              >
-                {subjects[k as Subject] || "Tất cả"}
-              </button>
-            ))}
-          </div>
-        )}
-        <label>
-          <Search size={18} />
-          <input
-            type="search"
-            aria-label="Tìm bài học"
-            placeholder="Tìm bài học..."
-            value={query}
-            onChange={(e) => search(e.target.value)}
-          />
-        </label>
-      </div>
-
       {page === 2 && matches.length > 0 && (
         <Practice
           key={filter + "|" + query}
@@ -156,47 +135,82 @@ export function SubjectPath({
           }
         />
       )}
-      {page === 1 && list.length > 0 ? (
-        <LessonTimeline
-          course={lessons.filter(
-            (l) => l.grade === grade && l.subject === filter,
+      <details className="moreLessons" key={page + filter} open={page === 5}>
+        <summary>
+          {page === 1
+            ? "Bài học ngắn"
+            : page === 2
+              ? "Luyện theo bài"
+              : "Bài đã lưu"}
+        </summary>
+        <div className="filters">
+          {page === 5 && (
+            <div>
+              {["", ...keys].map((k) => (
+                <button
+                  key={k}
+                  className={filter === k ? "active" : ""}
+                  onClick={() => select({ page, filter: k })}
+                >
+                  {subjects[k as Subject] || "Tất cả"}
+                </button>
+              ))}
+            </div>
           )}
-          {...{ list, done, start, bookmark }}
-        />
-      ) : (
-        <section className="list">
-          {list.map((l) => {
-            const Icon = symbols[l.subject];
-            return (
-              <div className="entry" key={l.id}>
-                <article>
-                  <button className="row" onClick={() => start(l)}>
-                    <i className={l.subject}>
-                      <Icon />
-                    </i>
-                    <div>
-                      <strong>{l.title}</strong>
-                      <span>
-                        {subjects[l.subject]}　·　{l.topic}
-                      </span>
-                    </div>
-                    {done(l) && <CheckCircle2 color="#299b76" size={20} />}
-                    <ChevronRight size={19} />
-                  </button>
-                  {bookmark(l)}
-                </article>
-              </div>
-            );
-          })}
-          {!list.length && (
-            <p>
-              {page === 5 && !data.saved.length
-                ? "Nhấn biểu tượng đánh dấu bên cạnh bài học để lưu vào đây."
-                : "Không có bài học phù hợp."}
-            </p>
-          )}
-        </section>
-      )}
+          <label>
+            <Search size={18} />
+            <input
+              type="search"
+              aria-label="Tìm bài học"
+              placeholder="Tìm bài học..."
+              value={query}
+              onChange={(e) => search(e.target.value)}
+            />
+          </label>
+        </div>
+
+        {page === 1 && list.length > 0 ? (
+          <LessonTimeline
+            course={lessons.filter(
+              (l) => l.grade === grade && l.subject === filter,
+            )}
+            {...{ list, done, start, bookmark }}
+          />
+        ) : (
+          <section className="list">
+            {list.map((l) => {
+              const Icon = symbols[l.subject];
+              return (
+                <div className="entry" key={l.id}>
+                  <article>
+                    <button className="row" onClick={() => start(l)}>
+                      <i className={l.subject}>
+                        <Icon />
+                      </i>
+                      <div>
+                        <strong>{l.title}</strong>
+                        <span>
+                          {subjects[l.subject]}　·　{l.topic}
+                        </span>
+                      </div>
+                      {done(l) && <CheckCircle2 color="#299b76" size={20} />}
+                      <ChevronRight size={19} />
+                    </button>
+                    {bookmark(l)}
+                  </article>
+                </div>
+              );
+            })}
+            {!list.length && (
+              <p>
+                {page === 5 && !data.saved.length
+                  ? "Nhấn biểu tượng đánh dấu bên cạnh bài học để lưu vào đây."
+                  : "Không có bài học phù hợp."}
+              </p>
+            )}
+          </section>
+        )}
+      </details>
     </>
   );
 }

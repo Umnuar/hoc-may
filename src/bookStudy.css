@@ -222,29 +222,6 @@
   margin: 8px 0 18px;
   line-height: 1.45;
 }
-.teacherSteps {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  list-style: none;
-  padding: 0;
-  margin: 0 0 22px;
-  gap: 5px;
-  text-align: center;
-  font-size: clamp(11px, 1.4vw, 14px);
-}
-.teacherSteps li {
-  padding-top: 7px;
-  border-top: 4px solid #8783ab55;
-}
-.teacherSteps .passed {
-  color: var(--success);
-  border-color: currentColor;
-}
-.teacherSteps [aria-current] {
-  color: var(--accent);
-  border-color: currentColor;
-  font-weight: 800;
-}
 .teacherBody {
   max-width: 72ch;
   margin: auto;
@@ -285,14 +262,234 @@
   margin-bottom: 10px;
 }
 @media (max-width: 480px) {
-  .teacherSteps {
-    gap: 3px;
-    line-height: 1.35;
-  }
   .bookStudy .teacher {
     padding: 12px;
   }
-  .teacherSteps li {
-    text-wrap: balance;
+}
+.bookStudy,
+.moreLessons {
+  max-width: 760px;
+  margin: 14px auto;
+}
+.bookStudy {
+  padding: 0;
+  background: transparent;
+}
+[data-theme="night"] .bookStudy {
+  background: transparent;
+}
+.bookStudy .bookMenu {
+  border: 0;
+  padding: 0 12px;
+}
+.bookStudy .bookMenu > summary {
+  color: var(--accent);
+  padding-block: 9px;
+  font-size: 0.92rem;
+}
+.bookMenu > summary small {
+  margin-left: auto;
+  font-size: 0.78rem;
+}
+.bookStudy .teacher {
+  margin: 4px 0 14px;
+  background: #fff;
+  box-shadow: 0 8px 28px #372c6a08;
+}
+.teacherMeta {
+  justify-content: flex-start;
+  font-size: 0.82rem;
+}
+.teacherMeta .bookCurrent {
+  margin-left: auto;
+}
+.stepTrack {
+  display: flex;
+  gap: 5px;
+  margin: 12px 0 20px;
+}
+.stepTrack i {
+  flex: 1;
+  height: 4px;
+  border-radius: 9px;
+  background: #8783ab30;
+}
+.stepTrack i.filled {
+  background: var(--accent);
+}
+.teacher h3 {
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  margin-bottom: 8px;
+}
+.teacherBody {
+  max-width: 58ch;
+}
+.teacherBody .openingQuestion {
+  font-size: clamp(1.04rem, 2.2vw, 1.24rem);
+  font-weight: 600;
+  line-height: 1.55;
+  margin: 18px auto;
+}
+.teacherBody [role="status"]:empty {
+  display: none;
+}
+.teacherBody [role="status"] {
+  font-size: 0.92rem;
+  margin: 10px 0;
+}
+.teacherBody .teacherNext {
+  justify-content: center;
+  padding: 11px 20px;
+}
+.teacherBody .teacherActions > button:not(.teacherNext) {
+  border-color: transparent;
+}
+.teacherBody fieldset button {
+  gap: 12px;
+  padding: 10px;
+  line-height: 1.55;
+}
+.choiceLetter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  background: #8783ab20;
+}
+.teacherBody fieldset button[aria-pressed="true"]:not(:disabled) {
+  border-color: #d88339;
+  color: inherit;
+  background: #ff94341c;
+}
+.teacherBody fieldset button:disabled:not([aria-pressed="true"]) {
+  opacity: 0.63;
+}
+.teacherBody .passageNav,
+.guesses {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.passageNav button:disabled {
+  opacity: 0.45;
+}
+.guesses button {
+  flex: 1;
+  justify-content: center;
+}
+.walkScene {
+  position: relative;
+  margin: auto;
+  max-width: 500px;
+}
+.walkScene svg,
+.setScene {
+  width: 100%;
+  display: block;
+}
+.setScene {
+  max-height: 175px;
+}
+.bookStudy .walkScene button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-height: 38px;
+  width: 38px;
+  justify-content: center;
+  background: #ffffffd9;
+  color: #453690;
+  border: 0;
+}
+.walker {
+  animation: roundTrip 4.6s ease-in-out both;
+}
+.stride {
+  transform-origin: 0 -24px;
+  animation: footstep 0.45s ease-in-out alternate 10;
+}
+.stride.other {
+  animation-direction: alternate-reverse;
+}
+@keyframes roundTrip {
+  0% {
+    transform: translateX(0) scaleX(1);
   }
+  45% {
+    transform: translateX(342px) scaleX(1);
+  }
+  50%,
+  55% {
+    transform: translateX(342px) scaleX(-1);
+  }
+  100% {
+    transform: translateX(0) scaleX(-1);
+  }
+}
+@keyframes footstep {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walker,
+  .stride {
+    animation: none;
+  }
+  .walkScene button {
+    display: none;
+  }
+}
+.moreLessons > summary,
+.session summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 600;
+}
+.moreLessons > summary {
+  text-align: center;
+  font-size: 0.94rem;
+}
+main:has(> .session) > .moreLessons {
+  display: none;
+}
+@media (max-width: 520px) {
+  .bookMenu > summary small {
+    font-size: 0.74rem;
+  }
+  .bookStudy .bookMenu {
+    padding: 0 2px;
+  }
+  .teacherBody .teacherNext {
+    padding-inline: 12px;
+  }
+  .teacherBody .openingQuestion {
+    margin: 12px auto;
+  }
+  .stepTrack {
+    margin-bottom: 14px;
+  }
+}
+.talkScene {
+  display: grid;
+  gap: 12px;
+  padding: 12px 0;
+}
+.talkScene span {
+  justify-self: start;
+  max-width: 88%;
+  padding: 12px 18px;
+  border-radius: 18px 18px 18px 4px;
+  background: #8875ed26;
+}
+.talkScene span + span {
+  justify-self: end;
+  background: #41c6a02b;
+  border-radius: 18px 18px 4px 18px;
 }

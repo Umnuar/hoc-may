@@ -3,6 +3,7 @@ import type { BookLesson, Curriculum } from "./curriculum";
 export type LessonProgress = {
   id: string;
   step: number;
+  part?: number;
   index: number;
   picked?: number;
   missed: number[];

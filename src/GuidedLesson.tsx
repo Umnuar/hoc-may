@@ -3,6 +3,7 @@ import type { Data } from "./App";
 import type { BookLesson, Curriculum } from "./curriculum";
 import { orderedLessons, promptFor, type LessonProgress } from "./bookPath";
 import { ArrowRight, BookOpen, RotateCcw } from "lucide-react";
+import { Opening } from "./Opening";
 import { dialogue } from "./dialogue";
 
 const steps = ["Khởi động", "Bài giảng", "Ví dụ", "Luyện tập", "Tổng kết"];
@@ -55,11 +56,20 @@ export function GuidedLesson({
   const next =
     path.slice(position + 1).find((l) => !done.includes(key(l))) ??
     path.slice(0, position).find((l) => !done.includes(key(l)));
+  const lines =
+    step === 1
+      ? splitText(lesson.summary, dialogue(lesson.id)?.[1])
+      : step === 2
+        ? splitText(lesson.example)
+        : [];
+  const part = Math.min(p.part ?? 0, Math.max(0, lines.length - 1));
+  const more = part < lines.length - 1;
   const hint = promptFor(lesson, unit.title, course.subject);
   const intro = dialogue(lesson.id);
   function save(progress: LessonProgress, complete = false, focus = true) {
     update({
       ...data,
+      lastBook: { ...data.lastBook, [course.subject]: bookId },
       lastLesson: { ...data.lastLesson, [bookId]: progress.id },
       bookPath: {
         ...data.bookPath,
@@ -75,7 +85,7 @@ export function GuidedLesson({
     }
   }
   function advance() {
-    save({ ...p, step: step + 1 });
+    save(more ? { ...p, part: part + 1 } : { ...p, part: 0, step: step + 1 });
   }
   function answer(choice: number) {
     if (correct) return;
@@ -98,72 +108,33 @@ export function GuidedLesson({
       aria-label="Lộ trình học từng bài"
     >
       <div className="teacherMeta">
-        <BookOpen size={17} /> Bài {position + 1}/{path.length} · {unit.title}
+        <BookOpen size={17} /> {steps[step]} · {step + 1}/{steps.length}
         {lesson.status === "draft" && (
           <span className="bookCurrent">Học thử</span>
         )}
       </div>
-      <h3>{lesson.title}</h3>
-      <ol className="teacherSteps" aria-label="Các bước học">
+      {step !== 3 && <h3>{lesson.title}</h3>}
+      <div className="stepTrack" aria-hidden="true">
         {steps.map((s, i) => (
-          <li
-            key={s}
-            aria-current={step === i ? "step" : undefined}
-            className={i < step ? "passed" : ""}
-          >
-            {s}
-          </li>
+          <i key={s} className={i <= step ? "filled" : ""} />
         ))}
-      </ol>
+      </div>
       <div key={lesson.id + step + "-" + index} className="teacherBody">
-        {step === 0 && (
-          <>
-            <strong>Thử nghĩ trước khi học</strong>
-            <p>{intro?.[0] ?? hint}</p>
-            <small>
-              Cuối bài, em sẽ tự giải {questions.length} câu. Đây là câu đầu
-              tiên, em thử dự đoán cách làm nhé.
-            </small>
-            <blockquote>{questions[0].prompt}</blockquote>
-          </>
-        )}
-        {step === 1 && (
-          <>
-            {intro && (
-              <>
-                <strong>Giải thích câu mở đầu</strong>
-                <blockquote>{intro[0]}</blockquote>
-                <p>{intro[1]}</p>
-              </>
+        {step === 0 && <Opening id={lesson.id} question={intro?.[0] ?? hint} />}
+        {lines.length > 0 && (
+          <div aria-live="polite">
+            {lines.length > 1 && (
+              <small>
+                Ý {part + 1}/{lines.length}
+              </small>
             )}
-            <strong>Điều cần hiểu</strong>
-            {lesson.summary
-              .split(/\n+|(?<=[.!?])\s+(?=\p{Lu})/u)
-              .filter(Boolean)
-              .map((line, i) => (
-                <p key={i}>{line}</p>
-              ))}
-            <small>
-              Thử nói lại ý chính bằng một câu. Chi tiết nào giúp em trả lời câu
-              hỏi đầu bài?
-            </small>
-          </>
-        )}
-        {step === 2 && (
-          <>
-            <strong>Cùng làm một ví dụ</strong>
-            <Example text={lesson.example} />
-            <details>
-              <summary>Xem lại kiến thức</summary>
-              <p>{lesson.summary}</p>
-            </details>
-          </>
+            <p>{lines[part]}</p>
+          </div>
         )}
         {step === 3 && (
           <>
             <small>
-              Câu {index + 1}/{questions.length} · {index + Number(correct)} câu
-              đã giải đúng
+              Câu {index + 1}/{questions.length}
             </small>
             <fieldset>
               <legend>{q.prompt}</legend>
@@ -174,37 +145,33 @@ export function GuidedLesson({
                   aria-pressed={picked === j}
                   onClick={() => answer(j)}
                 >
-                  {String.fromCharCode(65 + j)}. {choice}
+                  <span className="choiceLetter">
+                    {String.fromCharCode(65 + j)}
+                  </span>
+                  <span>{choice}</span>
                 </button>
               ))}
             </fieldset>
             <div role="status">
-              {picked !== undefined &&
-                (correct ? (
-                  <>
-                    <strong>Chính xác!</strong>
-                    <p>{q.explanation}</p>
-                  </>
-                ) : (
-                  <>
-                    <strong>Chưa đúng. Em thử lại nhé.</strong>
-                    <p>
-                      Đọc lại yêu cầu rồi đối chiếu lựa chọn của em với ví dụ
-                      bên dưới.
-                    </p>
-                  </>
-                ))}
+              {picked !== undefined && (
+                <strong>
+                  {correct ? "Chính xác!" : "Chưa đúng. Thử lại nhé."}
+                </strong>
+              )}
             </div>
             {!correct && (
               <details>
-                <summary>Gợi ý từ bài giảng</summary>
-                <p>{lesson.summary}</p>
-                <p>{lesson.example}</p>
+                <summary>Gợi ý</summary>
+                <Passage text={lesson.summary} />
+                <details>
+                  <summary>Ví dụ</summary>
+                  <Passage text={lesson.example} />
+                </details>
               </details>
             )}
-            {picked !== undefined && !correct && (
+            {picked !== undefined && (
               <details>
-                <summary>Xem lời giải</summary>
+                <summary>Lời giải</summary>
                 <p>{q.explanation}</p>
               </details>
             )}
@@ -230,18 +197,14 @@ export function GuidedLesson({
             <strong>
               Đã giải đúng {questions.length}/{questions.length} câu
             </strong>
-            <p>
-              {questions.length - missed.length} câu đúng ngay lần đầu. Hãy giải
-              thích lại cách làm mà không nhìn đáp án.
-            </p>
+            <p>{questions.length - missed.length} câu đúng ngay lần đầu.</p>
             {missed.length > 0 && <strong>Ôn lại các câu từng nhầm</strong>}
             {missed.map(
               (i) =>
                 questions[i] && (
                   <details key={i}>
-                    <summary>
-                      Câu {i + 1} · {questions[i].prompt}
-                    </summary>
+                    <summary>Câu {i + 1}</summary>
+                    <p>{questions[i].prompt}</p>
                     <p>{questions[i].choices[questions[i].answer]}</p>
                     <p>{questions[i].explanation}</p>
                   </details>
@@ -274,13 +237,23 @@ export function GuidedLesson({
         )}
         <div className="teacherActions">
           {step > 0 && step < 4 && (
-            <button onClick={() => save({ ...p, step: step - 1 })}>
+            <button
+              onClick={() =>
+                save(
+                  part > 0
+                    ? { ...p, part: part - 1 }
+                    : { ...p, part: 0, step: step - 1 },
+                )
+              }
+            >
               Quay lại
             </button>
           )}
           {step < 3 && (
             <button className="teacherNext" onClick={advance}>
-              {["Vào bài giảng", "Xem ví dụ", "Tự luyện"][step]}{" "}
+              {more
+                ? "Ý tiếp theo"
+                : ["Xem giải thích", "Xem ví dụ", "Tự luyện"][step]}{" "}
               <ArrowRight size={17} />
             </button>
           )}
@@ -290,18 +263,30 @@ export function GuidedLesson({
   );
 }
 
-function Example({ text }: { text: string }) {
-  const parts = text.split(/\n+|(?<=[.!?])\s+(?=\p{Lu})/u).filter(Boolean);
+function splitText(text: string, lead?: string) {
+  return [lead, ...text.split(/\n+|(?<=[.!?])\s+(?=\p{Lu})/u)].filter(Boolean);
+}
+function Passage({ text }: { text: string }) {
+  const parts = splitText(text);
   const [count, setCount] = useState(1);
   return (
     <>
-      {parts.slice(0, count).map((part, i) => (
-        <p key={i}>{part}</p>
-      ))}
-      {count < parts.length && (
-        <button onClick={() => setCount(count + 1)}>
-          Đọc tiếp ví dụ · {count}/{parts.length}
-        </button>
+      <p aria-live="polite">{parts[count - 1]}</p>
+      {parts.length > 1 && (
+        <div className="passageNav">
+          <button disabled={count === 1} onClick={() => setCount(count - 1)}>
+            Ý trước
+          </button>
+          <small>
+            {count}/{parts.length}
+          </small>
+          <button
+            disabled={count === parts.length}
+            onClick={() => setCount(count + 1)}
+          >
+            Ý tiếp
+          </button>
+        </div>
       )}
     </>
   );

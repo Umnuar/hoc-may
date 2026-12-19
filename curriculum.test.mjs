@@ -317,3 +317,56 @@ test("guided study saves mistakes, resumes, completes once and moves to the next
   await act(async () => root.unmount());
   window.close();
 });
+
+test("direct link shows the round trip first, with optional feedback and a single idea per step", async () => {
+  const { window } = new JSDOM("<main></main>", {
+    url: "https://example.org/#subjects/physics/books/physics-sgk-b4",
+  });
+  Object.assign(globalThis, {
+    window,
+    document: window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  });
+  const course = validate(
+    JSON.parse(readFileSync("src/curriculum/physics.json", "utf8")),
+    "physics",
+    true,
+  );
+  const root = createRoot(document.querySelector("main"));
+  let data = { done: [] };
+  const render = () =>
+    root.render(
+      createElement(BookStudy, {
+        course,
+        subject: "physics",
+        data,
+        update: (d) => {
+          data = d;
+          render();
+        },
+      }),
+    );
+  await act(async () => render());
+  const panel = document.querySelector(".teacher");
+  assert.equal(document.querySelector(".bookMenu").open, false);
+  assert.ok(panel.querySelector(".walkScene svg"));
+  assert.equal(panel.querySelectorAll("p").length, 1);
+  assert.equal(panel.querySelectorAll("fieldset").length, 0);
+  await act(async () => panel.querySelector(".guesses button").click());
+  assert.match(
+    panel.querySelector("[role=status]").textContent,
+    /độ dịch chuyển/,
+  );
+  await act(async () =>
+    panel.querySelector(".guesses button:last-child").click(),
+  );
+  assert.match(panel.querySelector("[role=status]").textContent, /6 m/);
+  await act(async () => panel.querySelector(".teacherNext").click());
+  assert.equal(panel.querySelectorAll("p").length, 1);
+  assert.match(panel.textContent, /Cộng độ dài/);
+  await act(async () => panel.querySelector(".teacherNext").click());
+  assert.equal(data.bookPath["10/physics/physics-sgk-b4"].part, 1);
+  assert.equal(panel.querySelectorAll("p").length, 1);
+  await act(async () => root.unmount());
+  window.close();
+});
