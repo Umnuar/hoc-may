@@ -432,14 +432,8 @@
   .ls-actions button:not(.ls-primary) {
     padding: 11px 14px;
   }
-  .ls .ls-cat img {
-    display: none;
-  }
   .ls-options label {
     font-size: 12px;
-  }
-  .ls-tip {
-    font-size: 13px;
   }
   .ls-grid .ls-audio {
     gap: 6px;
@@ -647,11 +641,6 @@
   }
   .ls-transcript button {
     padding: 12px 9px;
-  }
-  .ls .ls-cat img {
-    display: block;
-    width: 86px;
-    margin: 0;
   }
   .ls-cat {
     padding: 12px;

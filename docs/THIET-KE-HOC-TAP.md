@@ -38,17 +38,17 @@ Bốn lối vào dùng chung ngân hàng câu hỏi.
 
 **Chẩn đoán → bài ngắn → luyện có hướng dẫn → tự làm → ôn lại.** Dùng vài câu kiểm tra kiến thức nền, cho bỏ qua. Nếu sai, chỉ ra bước thiếu và mời học lại. Mỗi bài ngắn có một mục tiêu quan sát được, ví dụ giải từng bước và một lỗi thường gặp. Khi luyện, mở dần câu hỏi gợi ý, bước mẫu rồi lời giải. Cuối lượt đổi dữ kiện để người học tự làm và giải thích.
 
-**Mục tiêu minh họa là 55 câu cho một chủ đề**, có thể chia nhiều buổi. Phân bổ ban đầu chỉ cộng thành 50. Hàng cuối là phương án bù đề xuất, cần duyệt trước khi sản xuất.
+**Mỗi chủ đề dự kiến có 55 câu**, chia thành 7 nhóm và có thể làm trong nhiều buổi.
 
 | Nhóm | Số câu | Mục đích |
 | --- | ---: | --- |
-| Chẩn đoán | 5 | Tìm kiến thức nền còn thiếu |
+| Kiểm tra đầu vào | 5 | Tìm kiến thức nền còn thiếu |
 | Nhận biết | 10 | Nhớ khái niệm và ký hiệu |
 | Thông hiểu | 10 | Giải thích và phân biệt |
 | Vận dụng | 10 | Tự giải bài mới |
-| Vận dụng cao | 5 | Kết hợp kỹ năng |
-| Kiểm tra tổng hợp | 10 | Làm độc lập |
-| Ôn trì hoãn, đề xuất bổ sung | 5 | Kiểm tra lại sau vài ngày |
+| Nâng cao | 5 | Kết hợp kỹ năng |
+| Tình huống thực tế | 5 | Áp dụng kiến thức vào đời sống |
+| Kiểm tra cuối bài | 10 | Làm độc lập |
 
 Mỗi câu cần mã, phiên bản, kỹ năng, độ khó, dữ kiện, đáp án chấp nhận, lời giải, gợi ý, mã lỗi và tình trạng duyệt. Bộ sinh theo tham số phải lưu hạt giống để tái tạo đề, giới hạn miền giá trị, loại đề vô nghiệm ngoài chủ đích và đáp án trùng. Kiểm tra tự động các biên, so với lời giải độc lập và cho giáo viên duyệt mẫu ở từng mức trước khi mở. Tránh đếm việc đổi số đơn thuần thành độ phủ kỹ năng mới.
 
@@ -77,3 +77,63 @@ Bài mẫu tự biên soạn, chưa gắn ấn bản. Học cụm “do the dish
 - **Đề xuất giọng mẫu** có thể dùng ElevenLabs TTS để tạo MP3 từ văn bản được phép dùng. Nếu điều khoản cho phép, lưu đệm theo văn bản, giọng, mô hình và phiên bản, làm mới khi thay đổi. TTS chỉ tạo âm mẫu. Tách riêng âm thu của học sinh khỏi kho MP3.
 - **Quyền riêng tư** giải thích trước khi bật mic về nơi xử lý, mục đích, thời hạn giữ và cách xóa. Chỉ thu sau đồng ý, có dấu hiệu đang thu và nút dừng. Mặc định không lưu bản thu lâu dài. Khi từ chối mic hoặc mất mạng, vẫn cho luyện bằng chữ.
 - **Writing hiện tại** [máy chủ](../server.ts) mặc định so khớp mẫu sau chuẩn hóa. Độ giống ký tự có thể thấp dù câu diễn đạt đúng. Chế độ AI tùy cấu hình yêu cầu kết luận đạt và ít nhất 80/100. Chưa xác nhận chất lượng chấm thực tế. Đề xuất kiểm thử chấm theo nghĩa bằng cặp diễn đạt tương đương, phủ định đảo nghĩa, sai thì và thiếu ý. Tách phản hồi nghĩa, ngữ pháp và cách diễn đạt. Báo chế độ đang dùng và cho yêu cầu xem lại.
+
+## 6. Đề xuất cho Tin học, Lịch sử và Ngữ văn
+
+### Tin học — chạy Python trong trình duyệt
+
+Dùng môi trường Python như Pyodide trong Web Worker riêng để giao diện vẫn phản hồi. Cung cấp đề, ví dụ vào/ra, trình soạn thảo lưu nháp, Chạy thử, Dừng, Nộp và bảng kết quả từng ca. Ví dụ viết hàm đếm số chẵn, thử [] → 0, [0, −2, 3, 4] → 3 và [1, 1] → 0. Gợi ý kiểm tra số 0 nếu chỉ sai ca thứ hai.
+
+Tách môi trường chạy khỏi dữ liệu ứng dụng, giới hạn truy cập mạng, tệp và cầu nối JavaScript. Worker riêng chưa đủ bảo đảm cô lập. Giới hạn thời gian, bộ nhớ và đầu ra, hủy rồi tạo lại môi trường khi vượt ngưỡng. Thử vòng lặp vô hạn, lỗi cú pháp, in quá nhiều, chạy lại sau lỗi và tải môi trường thất bại. Phân biệt lỗi chương trình với lỗi hệ thống. Ca kiểm thử gửi xuống trình duyệt có thể xem được, chỉ dùng để tự luyện. Thi chính thức cần cơ chế chấm độc lập đã thẩm định.
+
+### Lịch sử — lập luận dựa trên nguồn
+
+Cho hai tư liệu đã duyệt về cùng sự kiện. Học sinh xếp mốc, xác định ai viết, viết khi nào, cho ai, rồi đánh dấu câu thuật lại sự kiện và câu diễn giải nguyên nhân. Ví dụ phân biệt ngày xảy ra sự kiện với ngày hồi ký được viết. Chấm riêng thứ tự, bằng chứng và lập luận. Chấp nhận cách diễn giải khác có căn cứ.
+
+Mỗi mốc cần tên sự kiện, địa điểm, ngày hoặc khoảng thời gian, hệ lịch và độ chắc chắn. Mỗi trích đoạn cần tác giả hoặc cơ quan, xuất xứ, bản dịch, ấn bản, trang hoặc liên kết, quyền sử dụng và ngày đối chiếu. Phân biệt tư liệu gốc với nghiên cứu về sau. Gắn từng nhận định với đoạn hỗ trợ, ghi rõ điểm còn tranh luận. Không tự điền ngày thiếu hay tạo trích dẫn bằng AI.
+
+Người có chuyên môn phải đối chiếu mốc, ngữ cảnh, đáp án và nguồn trước khi công bố. Có nút báo sai theo mã câu. Khi phát hiện sai lệch, tạm ẩn câu ảnh hưởng, xác minh, ghi phiên bản cùng lý do sửa, duyệt lại và thông báo hoặc tính lại kết quả bị ảnh hưởng.
+
+### Ngữ văn — từ đề bài đến bản sửa
+
+Ví dụ yêu cầu phân tích tác dụng của một chi tiết lặp trong đoạn văn được phép sử dụng. Học sinh gạch động từ yêu cầu, xác định phạm vi, lập dàn ý, viết luận điểm, chọn dẫn chứng theo dòng, giải thích liên hệ, viết nháp và sửa. Giữ các phiên bản để so sánh. Khi chỉ kể lại, gợi ý “Chi tiết này làm thay đổi cách em hiểu nhân vật ra sao?”.
+
+| Tiêu chí minh họa | Điểm tối đa | Bằng chứng đạt mức tối đa |
+| --- | ---: | --- |
+| Hiểu đề | 2 | Trả lời đúng yêu cầu và phạm vi |
+| Luận điểm và bố cục | 2 | Ý chính rõ, các đoạn nối hợp lý |
+| Dẫn chứng | 2 | Chính xác, liên quan, truy được về văn bản |
+| Phân tích | 3 | Giải thích tác dụng và mối liên hệ với luận điểm |
+| Diễn đạt | 1 | Câu rõ nghĩa, dùng từ phù hợp |
+| **Tổng** | **10** | |
+
+Công khai thang trước khi viết. Thiếu hoàn toàn bằng chứng cho tiêu chí thì 0, có một phần thì ghi mức điểm kèm đoạn cụ thể và điều cần bổ sung. AI chỉ gợi ý sửa và ước lượng từng tiêu chí, phải báo khi thiếu văn bản đối chiếu. Không bịa dẫn chứng, áp đặt một văn mẫu hay kết luận đạo văn. Giáo viên duyệt điểm chính thức, tiếp nhận giải trình và hiệu chỉnh bằng bài mẫu có nhiều cách đọc hợp lý.
+
+## 7. Đề xuất cho các môn còn lại
+
+| Môn | Bài tương tác và sản phẩm | Điều kiện trước khi phát hành |
+| --- | --- | --- |
+| Hóa học | Kéo hệ số cân bằng H₂ + O₂ → H₂O, đếm nguyên tử mỗi vế và giải thích tỉ lệ 2:1:2. | Kiểm tra bảo toàn nguyên tố, nhận hệ số tương đương, phân biệt hệ số và chỉ số. |
+| Sinh học | Gắn nhãn sơ đồ tế bào thực vật và động vật, giải thích chức năng một cấu trúc. | Duyệt nhãn, ngoại lệ, nguồn hình và mô tả thay thế. |
+| Địa lí | Đọc bản đồ và biểu đồ mưa, chọn tháng mưa nhiều nhất và dẫn số liệu. | Ghi địa bàn, nguồn, năm, đơn vị, chú giải và cách xử lý số liệu thiếu. |
+| Giáo dục kinh tế và pháp luật | Phân bổ ngân sách giả định, phân tích tình huống quyền người tiêu dùng và nêu căn cứ. | Kiểm tra tổng chi, phạm vi áp dụng và hiệu lực văn bản. Duyệt lại khi quy định đổi. |
+| Công nghệ | Vẽ sơ đồ khối hệ tưới tự động, dự đoán đầu ra khi cảm biến mất tín hiệu. | Kiểm tra logic, giả thiết, trường hợp lỗi và an toàn mô hình. |
+| Mĩ thuật | Thử hai bố cục áp phích, chú thích điểm nhấn và lý do chọn màu. | Kiểm tra quyền dùng hình, chấm theo mục tiêu và giải thích lựa chọn, chấp nhận nhiều phong cách. |
+| Âm nhạc | Nghe đoạn nhịp mẫu, gõ lại và đánh dấu phách mạnh. | Duyệt nhịp chuẩn, quyền âm thanh, bù độ trễ thiết bị và có ký hiệu trực quan. |
+| Giáo dục thể chất | Sắp xếp các phần của buổi vận động, tự nhận xét theo hướng dẫn giáo viên. | Giáo viên duyệt tính phù hợp và phương án điều chỉnh. Không bắt buộc quay video hay tự chấm an toàn động tác. |
+| Giáo dục quốc phòng và an ninh | Ghép biển báo với ý nghĩa, chọn cách báo tin trong tình huống an toàn cộng đồng giả định. | Giáo viên đối chiếu tài liệu chính thức còn áp dụng, chỉ dùng tình huống phù hợp lứa tuổi. |
+
+## 8. Checklist nghiệm thu tính năng tương lai
+
+Các ô trống là việc cần xác minh cho từng đợt phát hành. Chỉ đánh dấu khi có bằng chứng, ghi lý do nếu không áp dụng.
+
+- [ ] Ghi mục tiêu, môn, lớp, ấn bản, kỹ năng, ví dụ đúng/sai, quyền sử dụng, phiên bản và kết quả duyệt chuyên môn.
+- [ ] Thử luồng bắt đầu, bỏ qua, sai, dùng gợi ý, đúng, hoàn tất, học lại và ôn đến hạn. Kiểm tra đổi ngày, đổi sách, dữ liệu cũ và chống cộng tiến độ hai lần.
+- [ ] Chạy kiểm thử liên quan, `npm test` và `npm run build`. Ghi ngày, phiên bản mã và lỗi còn mở. Kiểm tra riêng bộ sinh, đáp án tương đương, thang điểm và ca biên theo môn.
+- [ ] Kiểm tra trình duyệt máy tính và điện thoại, sát ngưỡng 1020/1021 px, bàn phím, cảm ứng, phóng to, chế độ đêm, giảm chuyển động, toàn màn hình và quay lại bằng lịch sử. Xác nhận nháp còn nguyên sau đổi chế độ và tải lại.
+- [ ] Thử mất mạng, hết hạn dịch vụ, từ chối mic, lỗi lưu và phản hồi chậm. Phân biệt dịch vụ mô phỏng với kiểm thử thật được phép. Kiểm tra thông báo, quyền xóa dữ liệu và đường học thay thế.
+- [ ] Kiểm tra trực tiếp liên kết sâu, API, lưu bền, khôi phục dữ liệu và phương án quay lui trên môi trường đích trước khi công bố.
+
+**Giới hạn QA và triển khai.** Lần rà soát tài liệu này chỉ đối chiếu mã, chưa chạy lại kiểm thử, kiểm tra trực quan hay xác minh bản chạy công khai. [Cấu hình Vite](../vite.config.ts) gắn API cho môi trường phát triển và xem thử. Chỉ tải thư mục dist lên hosting tĩnh sẽ thiếu API viết và nghe chép. Trước khi mở công khai cần máy chủ phù hợp, lưu trữ bền, xác thực, giới hạn sử dụng và quản lý khóa phía máy chủ. Chưa có cơ sở xác nhận môi trường thật đáp ứng các điều kiện đó.
+
+**Cập nhật tài liệu.** Khi thay đổi hành vi, sửa mục hiện trạng và [lộ trình](ROADMAP.md) trong cùng đợt. Ghi ngày, phạm vi, bằng chứng kiểm thử, hạn chế và cách chuyển dữ liệu nếu đổi mã. Ghi quyết định thay thế bên cạnh đề xuất cũ. Cập nhật [mục lục](README.md) khi thêm hoặc đổi tên tệp. Không đưa khóa, cookie, bản thu hoặc bài làm có thể nhận diện người học vào tài liệu.

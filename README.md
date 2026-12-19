@@ -1,5 +1,7 @@
 # Học Mây
 
+[Mở Học Mây](https://umnuar.github.io/hoc-may/) · [Mục lục tài liệu](docs/README.md)
+
 Dùng Node.js 24 trở lên. Chạy `npm ci` lần đầu, rồi `npm run dev`. Chạy `npm test` để kiểm tra và `npm run build` để tạo thư mục dist cho hosting tĩnh ở đường dẫn gốc.
 
 Xem lộ trình phát triển, hiện trạng tính năng, lưu trữ, các hạng mục đang thực hiện và đề xuất tương lai tại [docs/ROADMAP.md](docs/ROADMAP.md).
